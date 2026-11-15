@@ -103,7 +103,7 @@ function SettingsContent() {
       <YourLogin email={profile?.email ?? ""} name={profile?.full_name ?? ""} onChanged={reload} />
 
       {/* Staff & access */}
-      <div className="mt-6 rounded-sm border border-border bg-card p-6 shadow-card">
+      <div className="mt-6 rounded-sm border border-border bg-card p-4 shadow-card sm:p-6">
         <div className="font-serif text-xl text-foreground">Staff &amp; access</div>
         <p className="mt-1 text-xs text-muted-foreground">
           Manage every Officer, Admin and Super Admin login: email, password, name, role, status and payroll details. All changes are recorded in the account activity log.
@@ -112,7 +112,7 @@ function SettingsContent() {
         <InviteForm onInvited={load} />
 
         <div className="mt-4 overflow-x-auto">
-          <table className="w-full text-sm">
+          <table className="w-full min-w-[640px] text-sm">
             <thead className="border-b border-border text-[11px] uppercase tracking-wider text-muted-foreground">
               <tr>
                 <th className="py-2 text-left">Name</th>
@@ -155,11 +155,11 @@ function SettingsContent() {
       </div>
 
       {/* Payroll overview (edit via Manage) */}
-      <div className="mt-6 rounded-sm border border-border bg-card p-6 shadow-card">
+      <div className="mt-6 rounded-sm border border-border bg-card p-4 shadow-card sm:p-6">
         <div className="font-serif text-xl text-foreground">Staff payroll profiles</div>
         <p className="mt-1 text-xs text-muted-foreground">Position, department, start date and contact for each staff member. Edit them with “Manage” above.</p>
         <div className="mt-4 overflow-x-auto">
-          <table className="w-full text-xs">
+          <table className="w-full min-w-[600px] text-xs">
             <thead className="border-b border-border text-[10px] uppercase tracking-wider text-muted-foreground">
               <tr><th className="py-2 text-left">Name</th><th className="py-2 text-left">Phone</th><th className="py-2 text-left">Position</th><th className="py-2 text-left">Department</th><th className="py-2 text-left">Start date</th></tr>
             </thead>
@@ -179,11 +179,11 @@ function SettingsContent() {
       </div>
 
       {/* Audit log */}
-      <div className="mt-6 rounded-sm border border-border bg-card p-6 shadow-card">
+      <div className="mt-6 rounded-sm border border-border bg-card p-4 shadow-card sm:p-6">
         <div className="flex items-center gap-2 font-serif text-xl text-foreground"><History className="h-5 w-5 text-accent" /> Account activity log</div>
         <p className="mt-1 text-xs text-muted-foreground">Every login-credential and account change (last 100). Entries cannot be edited or removed.</p>
         <div className="mt-4 max-h-[420px] overflow-auto">
-          <table className="w-full text-xs">
+          <table className="w-full min-w-[600px] text-xs">
             <thead className="sticky top-0 border-b border-border bg-card text-[10px] uppercase tracking-wider text-muted-foreground">
               <tr><th className="py-2 text-left">When</th><th className="py-2 text-left">Action</th><th className="py-2 text-left">Account</th><th className="py-2 text-left">By</th><th className="py-2 text-left">Details</th></tr>
             </thead>
@@ -252,7 +252,7 @@ function YourLogin({ email, name, onChanged }: { email: string; name: string; on
   };
 
   return (
-    <div className="mt-8 rounded-sm border border-border bg-card p-6 shadow-card">
+    <div className="mt-8 rounded-sm border border-border bg-card p-4 shadow-card sm:p-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <div className="font-serif text-xl text-foreground">Your login</div>
@@ -261,7 +261,7 @@ function YourLogin({ email, name, onChanged }: { email: string; name: string; on
             <Pair label="Login email" value={email || "—"} />
           </div>
         </div>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           <button onClick={() => setPanel(p => (p === "email" ? "none" : "email"))} className={btnGhost}><Mail className="h-3.5 w-3.5" /> Change email</button>
           <button onClick={() => setPanel(p => (p === "password" ? "none" : "password"))} className={btnGhost}><KeyRound className="h-3.5 w-3.5" /> Change password</button>
         </div>
@@ -275,7 +275,7 @@ function YourLogin({ email, name, onChanged }: { email: string; name: string; on
           <Labeled label="Current password (to confirm it's you)">
             <input required type="password" autoComplete="current-password" value={currentPassword} onChange={e => setCurrentPassword(e.target.value)} className={inputCls} />
           </Labeled>
-          <div className="flex gap-2 sm:col-span-2">
+          <div className="flex flex-wrap gap-2 sm:col-span-2">
             <button disabled={busy} className={btnPrimary}><Check className="h-3.5 w-3.5" /> {busy ? "Saving…" : "Update email"}</button>
             <button type="button" onClick={close} className={btnGhost}><X className="h-3.5 w-3.5" /> Cancel</button>
           </div>
@@ -294,7 +294,7 @@ function YourLogin({ email, name, onChanged }: { email: string; name: string; on
             <input required type="password" autoComplete="new-password" value={confirmPassword} onChange={e => setConfirmPassword(e.target.value)} className={inputCls} />
           </Labeled>
           <p className="text-[11px] text-muted-foreground sm:col-span-3">{PASSWORD_HINT} Forgot your current password? Sign out and use “Forgot password?” on the sign-in page.</p>
-          <div className="flex gap-2 sm:col-span-3">
+          <div className="flex flex-wrap gap-2 sm:col-span-3">
             <button disabled={busy} className={btnPrimary}><Check className="h-3.5 w-3.5" /> {busy ? "Saving…" : "Update password"}</button>
             <button type="button" onClick={close} className={btnGhost}><X className="h-3.5 w-3.5" /> Cancel</button>
           </div>
@@ -364,8 +364,10 @@ function StaffRowView({ s, isSelf, open, onToggle, onChanged }: {
       </tr>
       {open && (
         <tr className="border-b border-border bg-secondary/30">
-          <td colSpan={5} className="p-4">
-            <ManagePanel s={s} isSelf={isSelf} onChanged={onChanged} onClose={onToggle} />
+          <td colSpan={5} className="p-3 sm:p-4">
+            <div className="sticky left-0 w-[calc(100vw-5.5rem)] sm:w-auto">
+              <ManagePanel s={s} isSelf={isSelf} onChanged={onChanged} onClose={onToggle} />
+            </div>
           </td>
         </tr>
       )}

@@ -204,7 +204,10 @@ function ApplicationDetail() {
     await setStatus("approved");
   };
 
-  const reject = () => setStatus("rejected");
+  const reject = () => {
+    if (!confirm(`Reject ${app.full_name} (${app.reference})? The application will be marked as denied.`)) return;
+    setStatus("rejected");
+  };
 
   const setInfoSource = async (source: InfoSource) => {
     if (!user) return;
@@ -317,12 +320,14 @@ function ApplicationDetail() {
 
   return (
     <div className="mx-auto w-full max-w-screen-xl px-4 py-8 sm:px-6 lg:px-8">
-      <Link
-        to="/applications"
-        className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-muted-foreground hover:text-primary"
-      >
-        <ArrowLeft className="h-3.5 w-3.5" /> Back to applications
-      </Link>
+      <div className="flex flex-wrap items-center gap-2">
+        <Link to="/queue" className="inline-flex items-center gap-2 rounded-sm border border-border bg-card px-3 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-primary shadow-card hover:border-accent hover:text-accent">
+          <ArrowLeft className="h-3.5 w-3.5" /> Back to Applications Queue
+        </Link>
+        <Link to="/applications" className="inline-flex items-center gap-2 rounded-sm px-3 py-2 text-xs uppercase tracking-[0.18em] text-muted-foreground hover:text-primary">
+          All applications
+        </Link>
+      </div>
 
       {/* Concurrent viewer banner */}
       {viewers.length > 0 && (
@@ -347,7 +352,7 @@ function ApplicationDetail() {
       <div className="mt-6 flex flex-col gap-4 border-b border-border pb-6 md:flex-row md:items-end md:justify-between">
         <div>
           <div className="font-mono text-xs text-accent">{app.reference}</div>
-          <h1 className="mt-2 font-serif text-4xl text-foreground">{app.full_name}</h1>
+          <h1 className="mt-2 break-words font-serif text-3xl text-foreground sm:text-4xl">{app.full_name}</h1>
           <div className="mt-2 flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
             <span>{app.nationality} passport</span>
             <span>·</span>
@@ -392,19 +397,22 @@ function ApplicationDetail() {
                 </>
               )}
               <button
-                onClick={reject}
-                disabled={busy || isLocked}
-                className="rounded-sm border border-destructive/40 bg-destructive/10 px-4 py-2 text-xs uppercase tracking-wider text-destructive hover:bg-destructive/15 disabled:opacity-50 disabled:cursor-not-allowed"
-              >
-                Reject
-              </button>
-              <button
                 onClick={approve}
                 disabled={busy || isLocked}
                 className="rounded-sm bg-gradient-navy px-4 py-2 text-xs uppercase tracking-wider text-primary-foreground shadow-card hover:shadow-elegant disabled:opacity-60 disabled:cursor-not-allowed"
               >
                 Approve &amp; issue eVisa
               </button>
+              {/* Reject sits apart from the other actions (own row on phones) to avoid accidental taps. */}
+              <div className="mt-4 w-full border-t border-dashed border-destructive/25 pt-4 md:ml-6 md:mt-0 md:w-auto md:border-l md:border-t-0 md:pl-6 md:pt-0">
+                <button
+                  onClick={reject}
+                  disabled={busy || isLocked}
+                  className="rounded-sm border border-destructive/40 bg-destructive/10 px-4 py-2 text-xs uppercase tracking-wider text-destructive hover:bg-destructive/15 disabled:opacity-50 disabled:cursor-not-allowed"
+                >
+                  Reject
+                </button>
+              </div>
             </>
           )}
         </div>
@@ -554,7 +562,7 @@ function ApplicationDetail() {
             </Section>
           )}
 
-          <div className="rounded-sm border border-border bg-card p-6 shadow-card">
+          <div className="rounded-sm border border-border bg-card p-4 shadow-card sm:p-6">
             <div className="flex items-center gap-2">
               <FileText className="h-4 w-4 text-accent" />
               <div className="font-serif text-xl text-foreground">Uploaded documents</div>
@@ -606,7 +614,7 @@ function ApplicationDetail() {
           </Section>
 
           {/* Audit history */}
-          <div className="rounded-sm border border-border bg-card p-6 shadow-card">
+          <div className="rounded-sm border border-border bg-card p-4 shadow-card sm:p-6">
             <button
               onClick={() => setShowHistory((h) => !h)}
               className="flex w-full items-center justify-between"
@@ -655,7 +663,7 @@ function ApplicationDetail() {
           {(isRefundedOrDenied(app) ||
             (app.refund_status !== null && app.refund_status !== undefined)) &&
           !app.etas_submitted ? (
-            <div className="rounded-sm border border-border bg-card p-6 shadow-card">
+            <div className="rounded-sm border border-border bg-card p-4 shadow-card sm:p-6">
               <div className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
                 Government portal (ETAS)
               </div>
@@ -722,7 +730,7 @@ function ApplicationDetail() {
           )}
 
           {/* Status workflow */}
-          <div className="rounded-sm border border-border bg-card p-6 shadow-card">
+          <div className="rounded-sm border border-border bg-card p-4 shadow-card sm:p-6">
             <div className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
               Workflow
             </div>
@@ -772,13 +780,15 @@ function ApplicationDetail() {
           )}
 
           {/* Payment card */}
-          <div className="rounded-sm border border-border bg-card p-6 shadow-card">
+          <div className="rounded-sm border border-border bg-card p-4 shadow-card sm:p-6">
             <div className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
               Payment
             </div>
-            <div className="font-serif text-xl text-foreground">
-              {formatMoney(Number(app.fee), app.currency)}
-            </div>
+            {isSuperAdmin && (
+              <div className="font-serif text-xl text-foreground">
+                {formatMoney(Number(app.fee), app.currency)}
+              </div>
+            )}
             <div className="mt-2 text-sm text-muted-foreground">
               {app.processing_speed === "express"
                 ? "Express processing (5-6hr)"
@@ -891,7 +901,7 @@ function ApplicationDetail() {
                           rows={2}
                           className="w-full rounded-sm border border-input bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-accent/40"
                         />
-                        <div className="flex gap-2">
+                        <div className="flex flex-wrap gap-2">
                           <button
                             onClick={requestRefund}
                             disabled={busy || !refundReason.trim()}
@@ -918,7 +928,7 @@ function ApplicationDetail() {
             )}
           </div>
 
-          <div className="rounded-sm border border-border bg-card p-6 shadow-card">
+          <div className="rounded-sm border border-border bg-card p-4 shadow-card sm:p-6">
             <div className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
               Submitted
             </div>
@@ -942,7 +952,7 @@ function Section({
   children: React.ReactNode;
 }) {
   return (
-    <div className="rounded-sm border border-border bg-card p-6 shadow-card">
+    <div className="rounded-sm border border-border bg-card p-4 shadow-card sm:p-6">
       <div className="flex items-center gap-2">
         <Icon className="h-4 w-4 text-accent" />
         <div className="font-serif text-xl text-foreground">{title}</div>
@@ -966,9 +976,9 @@ function Field({
   return (
     <div>
       <div className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">{label}</div>
-      <div className="mt-1 flex items-center gap-2 text-sm text-foreground">
-        {Icon && <Icon className="h-3.5 w-3.5 text-muted-foreground" />}
-        {value}
+      <div className="mt-1 flex flex-wrap items-center gap-2 text-sm text-foreground">
+        {Icon && <Icon className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />}
+        <span className="min-w-0 break-words [overflow-wrap:anywhere]">{value}</span>
         {wa && (
           <a
             href={waLink(value)}

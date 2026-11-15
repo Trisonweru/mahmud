@@ -1,4 +1,5 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, Navigate } from "@tanstack/react-router";
+import { useAuth } from "@/hooks/useAuth";
 import { useEffect, useMemo, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
@@ -9,8 +10,22 @@ import { formatMoney, sumByCurrency, formatCurrencyTotals } from "@/lib/applicat
 
 export const Route = createFileRoute("/_authenticated/")({
   head: () => ({ meta: [{ title: "Dashboard — Kenya eTA Admin" }] }),
-  component: Dashboard,
+  component: DashboardGate,
 });
+
+// Opening the console (fresh login or returning with a saved session) lands on the
+// Applications Queue. The Dashboard is still reachable from the menu afterwards.
+let firstPageLoad = true;
+function DashboardGate() {
+  const [redirect] = useState(() => {
+    const r = firstPageLoad;
+    firstPageLoad = false;
+    return r;
+  });
+  const { isSuperAdmin } = useAuth();
+  // Dashboard (revenue overview) is super-admin only; everyone else works from the queue.
+  return redirect || !isSuperAdmin ? <Navigate to="/queue" replace /> : <Dashboard />;
+}
 
 function Dashboard() {
   const [apps, setApps] = useState<Application[]>([]);
@@ -121,7 +136,7 @@ function Dashboard() {
 
       {/* Recent applications table */}
       <div className="mt-8 overflow-hidden rounded-md border border-border bg-card shadow-card">
-        <div className="flex items-center justify-between border-b border-border px-6 py-4">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border px-4 py-4 sm:px-6">
           <div>
             <div className="text-[10px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">
               Recent activity
@@ -143,7 +158,7 @@ function Dashboard() {
           </div>
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full text-sm">
+            <table className="w-full min-w-[640px] text-sm">
               <thead>
                 <tr className="border-b border-border bg-muted/40">
                   <th className="px-6 py-3 text-left text-[10px] font-bold uppercase tracking-wider text-muted-foreground">

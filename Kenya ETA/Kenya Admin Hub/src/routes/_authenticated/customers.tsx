@@ -17,11 +17,12 @@ interface Customer { name: string; email: string; nationality: string; applicati
 type SortKey = "lastActivity" | "totalSpent" | "applications" | "name";
 
 function CustomersPage() {
-  const { isAdmin } = useAuth();
-  return isAdmin ? <CustomersContent /> : <AccessDenied requiredRole="admin" />;
+  const { isAdmin, isSuperAdmin } = useAuth();
+  return isAdmin ? <CustomersContent showMoney={isSuperAdmin} /> : <AccessDenied requiredRole="admin" />;
 }
 
-function CustomersContent() {
+/** Spend figures are financial information — super admins only. */
+function CustomersContent({ showMoney }: { showMoney: boolean }) {
   const [customers, setCustomers] = useState<Customer[]>([]);
   const [loading, setLoading] = useState(true);
   const [q, setQ] = useState("");
@@ -94,7 +95,7 @@ function CustomersContent() {
 
       <div className="mt-6 rounded-sm border border-border bg-card p-4 shadow-card">
         <div className="flex flex-wrap items-center gap-3">
-          <div className="flex min-w-0 flex-1 items-center gap-2 rounded-sm border border-input bg-background px-3 py-1.5 text-sm sm:flex-none">
+          <div className="flex min-w-0 flex-1 basis-full items-center gap-2 rounded-sm border border-input bg-background px-3 py-2 text-sm sm:basis-auto sm:flex-none sm:py-1.5">
             <Search className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
             <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search name or email…" className="min-w-0 flex-1 bg-transparent outline-none placeholder:text-muted-foreground/70 sm:w-56" />
           </div>
@@ -118,20 +119,20 @@ function CustomersContent() {
               <th className="px-6 py-3 text-left font-medium">Email</th>
               <th className="px-6 py-3 text-left font-medium">Nationality</th>
               <SortTh col="applications" label="Applications" />
-              <SortTh col="totalSpent" label="Lifetime spend" />
+              {showMoney && <SortTh col="totalSpent" label="Lifetime spend" />}
               <SortTh col="lastActivity" label="Last activity" />
             </tr>
           </thead>
           <tbody>
-            {loading && <tr><td colSpan={6} className="px-6 py-10 text-center text-sm text-muted-foreground">Loading…</td></tr>}
-            {!loading && filtered.length === 0 && <tr><td colSpan={6} className="px-6 py-10 text-center text-sm text-muted-foreground">No customers match your filters.</td></tr>}
+            {loading && <tr><td colSpan={showMoney ? 6 : 5} className="px-6 py-10 text-center text-sm text-muted-foreground">Loading…</td></tr>}
+            {!loading && filtered.length === 0 && <tr><td colSpan={showMoney ? 6 : 5} className="px-6 py-10 text-center text-sm text-muted-foreground">No customers match your filters.</td></tr>}
             {filtered.map(c => (
               <tr key={c.email} className="border-b border-border last:border-0 hover:bg-secondary/40">
                 <td className="max-w-[160px] truncate px-6 py-4 text-foreground">{c.name}</td>
                 <td className="max-w-[200px] truncate px-6 py-4 text-muted-foreground">{c.email}</td>
                 <td className="px-6 py-4 text-muted-foreground">{c.nationality}</td>
                 <td className="px-6 py-4">{c.applications}</td>
-                <td className="px-6 py-4 text-success">{formatCurrencyTotals(c.totalSpentByCurrency)}</td>
+                {showMoney && <td className="px-6 py-4 text-success">{formatCurrencyTotals(c.totalSpentByCurrency)}</td>}
                 <td className="whitespace-nowrap px-6 py-4 text-xs text-muted-foreground">{new Date(c.lastActivity).toLocaleDateString()}</td>
               </tr>
             ))}

@@ -95,6 +95,120 @@ async function authEmail(userId: string) {
   return data.user.email ?? "";
 }
 
+// ── auth emails (reset / invite) ───────────────────────────────────────────
+// Supabase's built-in mailer is capped at a few emails per hour per project, which is why
+// reset links were silently not arriving ("email rate limit exceeded"). We generate the
+// secure link with the admin API (no email sent by Supabase) and deliver it via Brevo
+// (free plan: 300 emails/day). Falls back to Supabase's mailer if Brevo isn't configured.
+//
+// Worker secrets/vars:
+//   BREVO_API_KEY        — Brevo → SMTP & API → API keys (required)
+//   AUTH_EMAIL_FROM      — sender address verified in Brevo (default support@kenyaevisa.net)
+//   AUTH_EMAIL_FROM_NAME — display name (default "Kenya eTA Admin")
+
+const emailProviderConfigured = () => !!process.env.BREVO_API_KEY;
+
+async function sendAuthEmail(to: string, subject: string, html: string) {
+  const res = await fetch("https://api.brevo.com/v3/smtp/email", {
+    method: "POST",
+    headers: {
+      "api-key": process.env.BREVO_API_KEY!,
+      "Content-Type": "application/json",
+      Accept: "application/json",
+    },
+    body: JSON.stringify({
+      sender: {
+        email: process.env.AUTH_EMAIL_FROM ?? "support@kenyaevisa.net",
+        name: process.env.AUTH_EMAIL_FROM_NAME ?? "Kenya eTA Admin",
+      },
+      to: [{ email: to }],
+      subject,
+      htmlContent: html,
+    }),
+  });
+  if (!res.ok) throw new Error(`Email provider rejected the message (${res.status}): ${(await res.text()).slice(0, 200)}`);
+}
+
+function escapeHtml(v: string) {
+  return v.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
+}
+
+function authEmailHtml(heading: string, intro: string, buttonLabel: string, link: string, footnote: string) {
+  const safe = escapeHtml(link);
+  return `<!doctype html><html><body style="margin:0;background:#f4f5f8;font-family:Arial,Helvetica,sans-serif;color:#1d2433">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="padding:32px 12px"><tr><td align="center">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#ffffff;border-radius:6px;overflow:hidden;border:1px solid #e3e6ee">
+<tr><td style="background:#16244a;padding:20px 28px;color:#ffffff;font-size:16px;font-weight:bold;letter-spacing:.5px">Kenya eTA · Admin Console</td></tr>
+<tr><td style="padding:28px">
+<h1 style="margin:0 0 12px;font-size:20px">${escapeHtml(heading)}</h1>
+<p style="margin:0 0 24px;font-size:14px;line-height:1.6">${escapeHtml(intro)}</p>
+<p style="margin:0 0 24px"><a href="${safe}" style="display:inline-block;background:#c9962b;color:#16244a;text-decoration:none;font-weight:bold;font-size:14px;padding:12px 22px;border-radius:4px">${escapeHtml(buttonLabel)}</a></p>
+<p style="margin:0 0 8px;font-size:12px;color:#5b6475">If the button doesn't work, copy this link into your browser:</p>
+<p style="margin:0 0 20px;font-size:12px;word-break:break-all"><a href="${safe}" style="color:#16244a">${safe}</a></p>
+<p style="margin:0;font-size:12px;color:#5b6475">${escapeHtml(footnote)}</p>
+</td></tr></table></td></tr></table></body></html>`;
+}
+
+/** Sends a password-reset link. Returns an error message instead of throwing so callers decide. */
+async function sendRecoveryEmail(email: string): Promise<string | null> {
+  if (emailProviderConfigured()) {
+    const { data, error } = await supabaseAdmin.auth.admin.generateLink({
+      type: "recovery",
+      email,
+      options: { redirectTo: loginUrl() },
+    });
+    if (error || !data.properties?.action_link) return error?.message ?? "Could not create reset link";
+    try {
+      await sendAuthEmail(
+        email,
+        "Reset your Kenya eTA admin password",
+        authEmailHtml(
+          "Reset your password",
+          "We received a request to reset the password for your Kenya eTA admin account. Click the button below to choose a new password.",
+          "Choose a new password",
+          data.properties.action_link,
+          "This link can only be used once and expires soon. If you didn't request a reset, you can ignore this email — your password won't change.",
+        ),
+      );
+      return null;
+    } catch (e) {
+      return e instanceof Error ? e.message : "Email send failed";
+    }
+  }
+  const { error } = await supabaseAdmin.auth.resetPasswordForEmail(email, { redirectTo: loginUrl() });
+  return error?.message ?? null;
+}
+
+/** Creates the auth user (if needed) and emails an invite link. */
+async function sendInviteEmail(email: string, fullName: string) {
+  if (emailProviderConfigured()) {
+    const { data, error } = await supabaseAdmin.auth.admin.generateLink({
+      type: "invite",
+      email,
+      options: { data: { full_name: fullName }, redirectTo: loginUrl() },
+    });
+    if (error || !data.user || !data.properties?.action_link) throw new Error(error?.message ?? "Failed to invite");
+    await sendAuthEmail(
+      email,
+      "You've been invited to the Kenya eTA admin console",
+      authEmailHtml(
+        `Welcome${fullName ? `, ${fullName}` : ""}`,
+        "You have been given access to the Kenya eTA admin console. Click the button below to set your password and sign in.",
+        "Set my password",
+        data.properties.action_link,
+        "This invitation link can only be used once. If you weren't expecting it, you can ignore this email.",
+      ),
+    );
+    return data.user;
+  }
+  const { data, error } = await supabaseAdmin.auth.admin.inviteUserByEmail(email, {
+    data: { full_name: fullName },
+    redirectTo: loginUrl(),
+  });
+  if (error || !data.user) throw new Error(error?.message ?? "Failed to invite");
+  return data.user;
+}
+
 // ── invite ─────────────────────────────────────────────────────────────────
 
 const InviteSchema = z.object({
@@ -109,11 +223,7 @@ export const inviteStaff = createServerFn({ method: "POST" })
   .handler(async ({ data, context }) => {
     const actor = await requireSuperAdmin(context.userId);
 
-    const { data: invited, error } = await supabaseAdmin.auth.admin.inviteUserByEmail(data.email, {
-      data: { full_name: data.full_name },
-      redirectTo: loginUrl(),
-    });
-    if (error || !invited.user) throw new Error(error?.message ?? "Failed to invite");
+    const invited = { user: await sendInviteEmail(data.email, data.full_name) };
 
     // Override default 'officer' role from handle_new_user trigger if needed
     await supabaseAdmin.from("user_roles").delete().eq("user_id", invited.user.id);
@@ -184,14 +294,15 @@ export const requestPasswordReset = createServerFn({ method: "POST" })
   .handler(async ({ data }) => {
     const { data: profile } = await supabaseAdmin.from("profiles").select("id, email, status").ilike("email", data.email.replace(/[\\%_]/g, "\\$&")).maybeSingle();
     if (profile?.email && profile.status === "active" && (await rolesOf(profile.id)).length > 0) {
-      const { error } = await supabaseAdmin.auth.resetPasswordForEmail(profile.email, { redirectTo: loginUrl() });
+      const error = await sendRecoveryEmail(profile.email);
+      if (error) console.error("[password-reset] send failed", error);
       await audit({
         actorId: null,
         actorEmail: data.email,
         targetId: profile.id,
         targetEmail: profile.email,
         action: "password_reset_requested",
-        details: error ? { error: error.message } : {},
+        details: error ? { error } : {},
       });
     }
     return { ok: true };
@@ -328,8 +439,8 @@ export const resetStaffPassword = createServerFn({ method: "POST" })
       throw new Error("Use “Change password” for your own account (requires your current password)");
 
     if (data.method === "email") {
-      const { error } = await supabaseAdmin.auth.resetPasswordForEmail(target.email ?? "", { redirectTo: loginUrl() });
-      if (error) throw new Error(error.message);
+      const error = await sendRecoveryEmail(target.email ?? "");
+      if (error) throw new Error(error);
     } else {
       const { error } = await supabaseAdmin.auth.admin.updateUserById(data.userId, { password: data.password });
       if (error) throw new Error(error.message);

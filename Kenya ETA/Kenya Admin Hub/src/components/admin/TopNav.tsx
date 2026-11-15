@@ -26,13 +26,13 @@ import {
 } from "@/components/ui/dropdown-menu";
 
 const allItems = [
-  { title: "Dashboard", url: "/", icon: LayoutDashboard, minRole: "officer" },
-  { title: "Applications", url: "/applications", icon: FileText, minRole: "officer" },
   { title: "Queue", url: "/queue", icon: AlertTriangle, minRole: "officer" },
+  { title: "Applications", url: "/applications", icon: FileText, minRole: "officer" },
+  { title: "Dashboard", url: "/", icon: LayoutDashboard, minRole: "super_admin" },
   { title: "Notifications", url: "/notifications", icon: Bell, minRole: "officer" },
   { title: "Customers", url: "/customers", icon: Users, minRole: "admin" },
-  { title: "Payments", url: "/payments", icon: CreditCard, minRole: "admin" },
-  { title: "Analytics", url: "/analytics", icon: BarChart3, minRole: "admin" },
+  { title: "Payments", url: "/payments", icon: CreditCard, minRole: "super_admin" },
+  { title: "Analytics", url: "/analytics", icon: BarChart3, minRole: "officer" },
   { title: "Settings", url: "/settings", icon: Settings, minRole: "super_admin" },
 ] as const;
 
@@ -80,7 +80,7 @@ export function TopNav() {
       {/* Main bar */}
       <div className="flex h-13 items-center gap-3 px-4 sm:px-6">
         {/* Logo */}
-        <Link to="/" className="flex shrink-0 items-center gap-2.5">
+        <Link to="/queue" className="flex shrink-0 items-center gap-2.5">
           <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-gradient-navy shadow-card">
             <ShieldCheck className="h-4 w-4 text-accent" />
           </div>
@@ -92,7 +92,7 @@ export function TopNav() {
           </div>
         </Link>
 
-        <div className="mx-2 h-5 w-px bg-border" />
+        <div className="mx-2 hidden h-5 w-px bg-border lg:block" />
 
         {/* Desktop nav */}
         <nav className="hidden flex-1 items-center gap-0.5 overflow-x-auto lg:flex">
@@ -174,7 +174,7 @@ export function TopNav() {
       {/* Mobile nav */}
       {mobileOpen && (
         <nav className="border-t border-border bg-card lg:hidden">
-          <div className="flex overflow-x-auto px-4 py-2 gap-1">
+          <div className="grid grid-cols-2 gap-1 px-3 py-2 sm:grid-cols-3">
             {items.map((item) => {
               const active = isActive(item.url);
               return (
