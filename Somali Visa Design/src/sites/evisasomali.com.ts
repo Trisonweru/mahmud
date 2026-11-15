@@ -169,11 +169,11 @@ const content: SiteContent = {
     items: [
       {
         q: "How long does a Somalia eVisa application take?",
-        a: "It depends on the processing option you choose: Option 1 (Standard, £66) takes 24–72 hours. Option 2 (Express, $150 USD) takes just 5–6 hours during Somalia working hours. Option 3, our guided application for foreign (Ajnabi) applicants, takes 24–72 hours.",
+        a: "It depends on the processing option you choose: Option 1 (Standard, £66) takes 24–72 hours. Option 2 (Express, $150 USD) takes just 5–6 hours during Somalia working hours. Option 3, our guided application for Non-Somali (Ajnabi) applicants, takes 5–10 working days.",
       },
       {
         q: "How much does the Somalia eVisa cost?",
-        a: "We offer three processing options: Option 1 Standard (£66, 24–72 hours), Option 2 Express ($150 USD, 5–6 hours), and Option 3 the guided foreigner (Ajnabi) application (£66, 24–72 hours). Each is all-inclusive: our specialist preparation, processing and document review, and a £2 payment processing fee (Standard and Ajnabi only), for a single-entry eVisa valid for up to 180 days.",
+        a: "We offer three processing options: Option 1 Standard (£66, 24–72 hours), Option 2 Express ($150 USD, 5–6 hours), and Option 3 the guided Non-Somali (Ajnabi) application (£66, 5–10 working days). Each is all-inclusive: our specialist preparation, processing and document review, and a £2 payment processing fee (Standard and Ajnabi only), for a single-entry eVisa valid for up to 180 days.",
       },
       {
         q: "What documents do I need for a Somalia eVisa?",
@@ -260,7 +260,7 @@ const content: SiteContent = {
     details: [
       {
         title: "Processing Time",
-        body: `Most applications are reviewed and processed within ${AJNABI_OPTION.processingTime} of receiving your complete documents. Express (5-6hr) processing is also available.`,
+        body: `Non-Somali applications are processed within ${AJNABI_OPTION.processingTime} of receiving your complete documents. Diaspora applications take ${PRICING_TIERS.standard.processingTime}, and Express (5-6hr) processing is also available.`,
       },
       {
         title: "Visa Fee",
@@ -289,7 +289,7 @@ const content: SiteContent = {
       },
       {
         q: "How long does processing take?",
-        a: `Most applications are reviewed and processed by our specialists within ${AJNABI_OPTION.processingTime} of receiving your complete documents. A 5-6 hour Express option is also available for urgent travel.`,
+        a: `Non-Somali applications are processed within ${AJNABI_OPTION.processingTime} of receiving your complete documents. Diaspora (Qurba-Joog) applications take ${PRICING_TIERS.standard.processingTime}, and a 5-6 hour Express option is available for urgent travel.`,
       },
       {
         q: `What does the ${ajnabiFee} fee cover?`,

@@ -59,7 +59,7 @@ const VisaCountry = () => {
           <h1 className="mt-5 font-serif text-5xl md:text-6xl">{copy.h1}</h1>
           <p className="mt-6 text-primary-foreground/75 text-lg">{copy.intro}</p>
           <Link
-            to="/apply/start"
+            to="/#apply-options"
             className="mt-8 inline-flex items-center gap-2 rounded-sm bg-gradient-gold px-8 py-4 text-sm font-medium text-accent-foreground shadow-gold hover:shadow-elegant transition-smooth"
           >
             {copy.cta} <ArrowRight className="h-4 w-4" />
@@ -149,7 +149,7 @@ const VisaCountry = () => {
           <h2 className="font-serif text-4xl">{copy.ctaTitle}</h2>
           <p className="mt-4 text-primary-foreground/70">{copy.ctaBody}</p>
           <Link
-            to="/apply/start"
+            to="/#apply-options"
             className="mt-8 inline-flex items-center gap-2 rounded-sm bg-gradient-gold px-8 py-4 text-sm font-medium text-accent-foreground shadow-gold hover:shadow-elegant transition-smooth"
           >
             Start your application <ArrowRight className="h-4 w-4" />

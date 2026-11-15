@@ -31,7 +31,7 @@ const Terms = () => (
         <ul className="list-disc pl-6 mt-2 space-y-1">
           <li><strong>Option 1 — Standard, £66</strong> (24–72 hour processing) — £64 government/service fee plus a £2 payment processing fee</li>
           <li><strong>Option 2 — Express, $150 USD</strong> (5–6 hour processing, during Somalia working hours)</li>
-          <li><strong>Option 3 — Foreigner (Ajnabi) guided application, £66</strong> (24–72 hour processing) — £64 government/service fee plus a £2 payment processing fee</li>
+          <li><strong>Option 3 — Foreigner (Ajnabi) guided application, £66</strong> (5–10 working days processing) — £64 government/service fee plus a £2 payment processing fee</li>
         </ul>
         Every option includes the official government eTAS fee (forwarded 100% to the
         official government portal) plus our application assistance, document review, and

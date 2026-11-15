@@ -27,7 +27,7 @@ const Refund = () => (
         <ul className="list-disc pl-6 mt-2 space-y-1">
           <li><strong>Option 1 — Standard, £66</strong> (24–72 hour processing): £64 covers the official government eTAS fee plus our form review, error-checking, document preparation, and submission assistance, plus a £2 payment processing fee.</li>
           <li><strong>Option 2 — Express, $150 USD</strong> (5–6 hour processing, during Somalia working hours): $64 USD government eTAS fee + $86 USD private service fee, which includes priority rush handling.</li>
-          <li><strong>Option 3 — Foreigner (Ajnabi) guided application, £66</strong> (24–72 hour processing): £64 covers the official government eTAS fee plus our form review, error-checking, document preparation, and submission assistance, plus a £2 payment processing fee.</li>
+          <li><strong>Option 3 — Foreigner (Ajnabi) guided application, £66</strong> (5–10 working days processing): £64 covers the official government eTAS fee plus our form review, error-checking, document preparation, and submission assistance, plus a £2 payment processing fee.</li>
         </ul>
       </Block>
 

@@ -106,7 +106,7 @@ const About = () => (
         <h2 className="font-serif text-4xl">{a.ctaTitle}</h2>
         <p className="mt-4 text-primary-foreground/70">{a.ctaBody}</p>
         <Link
-          to="/apply/start"
+          to="/#apply-options"
           className="mt-8 inline-flex items-center gap-2 rounded-sm bg-gradient-gold px-8 py-4 text-sm font-medium text-accent-foreground shadow-gold hover:shadow-elegant transition-smooth"
         >
           Start your application <ArrowRight className="h-4 w-4" />

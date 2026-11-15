@@ -59,7 +59,7 @@ const country = (d: VisaCountryInfo) => {
     details: [
       {
         title: "How long it takes",
-        body: `Allow ${AJNABI_OPTION.processingTime} once your documents are complete. In a hurry? Express handling returns a decision in about 5–6 hours on Somali working days.`,
+        body: `Non-Somali applications take ${AJNABI_OPTION.processingTime} once your documents are complete. In a hurry? Express handling returns a decision in about 5–6 hours on Somali working days.`,
       },
       {
         title: "What you pay",
@@ -91,7 +91,7 @@ const country = (d: VisaCountryInfo) => {
       },
       {
         q: `How quickly can I get a Somalia eVisa from ${d.country}?`,
-        a: `Standard applications take ${AJNABI_OPTION.processingTime} after we receive complete documents. For last-minute trips, Express handling (${expressFee}) aims for about 5–6 hours during Somali working hours.`,
+        a: `Non-Somali applications take ${AJNABI_OPTION.processingTime} after we receive complete documents; diaspora Standard applications take ${PRICING_TIERS.standard.processingTime}. For last-minute trips, Express handling (${expressFee}) aims for about 5–6 hours during Somali working hours.`,
       },
       {
         q: "Are there any extra charges on top of the price shown?",
@@ -278,7 +278,7 @@ const content: SiteContent = {
       },
       {
         q: "How long until my eVisa is approved?",
-        a: `Standard and Ajnabi applications usually take ${PRICING_TIERS.standard.processingTime}. Express targets about 5–6 hours during Somali working hours.`,
+        a: `Diaspora Standard applications usually take ${PRICING_TIERS.standard.processingTime}; Non-Somali (Ajnabi) applications take ${AJNABI_OPTION.processingTime}. Express targets about 5–6 hours during Somali working hours.`,
       },
       {
         q: "Which documents should I have ready?",

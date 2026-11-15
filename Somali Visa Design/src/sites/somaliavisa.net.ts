@@ -46,7 +46,7 @@ const country = (d: VisaCountryInfo) => {
     detailsEyebrow: "Quick facts",
     detailsTitle: `Somalia visa from ${d.country} in brief`,
     details: [
-      { title: "Speed", body: `Standard: ${AJNABI_OPTION.processingTime}. Express: about 5–6 hours on Somali working days (${expressFee}).` },
+      { title: "Speed", body: `Non-Somali applications: ${AJNABI_OPTION.processingTime}. Express: about 5–6 hours on Somali working days (${expressFee}).` },
       { title: "Price", body: `${ajnabiFee} all in. No extra charges at checkout.` },
       { title: "Stay", body: "Valid for up to 180 days from the date it's issued." },
     ],
@@ -71,7 +71,7 @@ const country = (d: VisaCountryInfo) => {
       },
       {
         q: "What's the fastest option?",
-        a: `Express (${expressFee}) — usually about 5–6 hours during Somali working hours. Standard takes ${AJNABI_OPTION.processingTime}.`,
+        a: `Express (${expressFee}) — usually about 5–6 hours during Somali working hours. Non-Somali applications take ${AJNABI_OPTION.processingTime}.`,
       },
       {
         q: `Is ${ajnabiFee} the final price?`,
@@ -243,7 +243,7 @@ const content: SiteContent = {
       },
       {
         q: "How fast can I get it?",
-        a: `Express: about 5–6 hours on Somali working days. Standard and Ajnabi: ${PRICING_TIERS.standard.processingTime}.`,
+        a: `Express: about 5–6 hours on Somali working days. Diaspora Standard: ${PRICING_TIERS.standard.processingTime}. Non-Somali (Ajnabi): ${AJNABI_OPTION.processingTime}.`,
       },
       {
         q: "What do I need?",
