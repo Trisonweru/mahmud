@@ -571,16 +571,9 @@ function QueuePage() {
       </div>
 
       <Sheet open={!!viewing} onOpenChange={(o) => !o && closeViewing()}>
-        <SheetContent side="right" className="w-full sm:max-w-xl overflow-y-auto">
+        <SheetContent side="right" hideCloseOnMobile className="w-full sm:max-w-xl overflow-y-auto">
           {viewing && (
             <>
-              <button
-                type="button"
-                onClick={closeViewing}
-                className="sticky top-0 z-10 -mx-6 -mt-6 mb-4 flex w-[calc(100%+3rem)] items-center gap-2 border-b border-border bg-background/95 px-6 py-3 text-left text-xs font-semibold uppercase tracking-[0.18em] text-primary backdrop-blur hover:text-accent"
-              >
-                <ArrowLeft className="h-4 w-4" /> Back to Applications Queue
-              </button>
               <SheetHeader>
                 <SheetTitle className="font-serif text-2xl">{viewing.full_name}</SheetTitle>
                 <SheetDescription>
@@ -689,6 +682,16 @@ function QueuePage() {
                     </div>
                   )}
                 </div>
+              </div>
+              {/* Back button pinned to the bottom of the panel — easy to reach with a thumb on phones. */}
+              <div className="sticky bottom-0 z-10 -mx-6 -mb-6 mt-8 border-t border-border bg-background/95 px-6 py-3 backdrop-blur">
+                <button
+                  type="button"
+                  onClick={closeViewing}
+                  className="flex min-h-12 w-full items-center justify-center gap-2 rounded-sm bg-gradient-navy px-4 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-primary-foreground shadow-card hover:shadow-elegant"
+                >
+                  <ArrowLeft className="h-4 w-4" /> Back to Applications Queue
+                </button>
               </div>
             </>
           )}
