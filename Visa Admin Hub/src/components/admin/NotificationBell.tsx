@@ -93,7 +93,7 @@ export function NotificationBell() {
               onClick={() => setOpen(false)}
               className={`block border-b border-border px-4 py-3 hover:bg-secondary ${!n.read_at ? "bg-accent-soft/40" : ""}`}
             >
-              <div className="flex items-center justify-between text-[10px] uppercase tracking-wider text-accent">
+              <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5 text-[10px] uppercase tracking-wider text-accent">
                 <span>{notificationLabels[n.type]}</span>
                 <span className="text-muted-foreground">{new Date(n.created_at).toLocaleString()}</span>
               </div>

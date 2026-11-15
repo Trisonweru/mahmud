@@ -43,7 +43,7 @@ function NotificationsPage() {
         eyebrow="Activity"
         title="Notifications"
         action={
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
             <button onClick={markAll} className="rounded-sm border border-border bg-card px-4 py-2 text-xs uppercase tracking-wider hover:bg-secondary">Mark all read</button>
           </div>
         }
@@ -61,7 +61,7 @@ function NotificationsPage() {
           <div key={n.id} className={`group flex items-start gap-3 border-b border-border px-4 py-4 last:border-0 ${!n.read_at ? "bg-accent-soft/30" : ""}`}>
             <Link to={n.application_id ? "/applications/$id" : "/notifications"} params={n.application_id ? { id: n.application_id } : undefined}
               className="min-w-0 flex-1 hover:opacity-80">
-              <div className="flex items-center justify-between text-[10px] uppercase tracking-wider text-accent">
+              <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5 text-[10px] uppercase tracking-wider text-accent">
                 <span>{notificationLabels[n.type]}</span>
                 <span className="text-muted-foreground">{new Date(n.created_at).toLocaleString()}</span>
               </div>
