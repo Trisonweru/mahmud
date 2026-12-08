@@ -13,8 +13,9 @@ export const Route = createFileRoute("/_authenticated/analytics")({
 });
 
 function AnalyticsPage() {
-  const { isAdmin } = useAuth();
-  return isAdmin ? <AnalyticsContent /> : <AccessDenied requiredRole="admin" />;
+  // All staff see application volumes (no revenue figures on this page).
+  const { isStaff } = useAuth();
+  return isStaff ? <AnalyticsContent /> : <AccessDenied requiredRole="officer" />;
 }
 
 function AnalyticsContent() {
@@ -42,7 +43,7 @@ function AnalyticsContent() {
 
 function Card({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="rounded-sm border border-border bg-card p-6 shadow-card">
+    <div className="rounded-sm border border-border bg-card p-4 shadow-card sm:p-6">
       <div className="font-serif text-xl text-foreground">{title}</div>
       <div className="mt-4">{children}</div>
     </div>

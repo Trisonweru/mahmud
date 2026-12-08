@@ -2,7 +2,7 @@ import { useMemo, useRef, useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { SectionHeading } from "@/components/SectionHeading";
 import { DateDropdown } from "@/components/DateDropdown";
-import { ArrowRight, ArrowLeft, ShieldCheck, UploadCloud, Loader2, Check, AlertCircle, FileText, Camera, RefreshCw } from "lucide-react";
+import { ArrowRight, ArrowLeft, ShieldCheck, UploadCloud, Loader2, Check, AlertCircle, FileText, Camera, RefreshCw, Clock } from "lucide-react";
 import { toast } from "sonner";
 import { COUNTRIES } from "@/data/countries";
 import { extractPassport, hasExtractedData, matchNationality, UnsupportedImageError } from "@/lib/passportOcr";
@@ -325,6 +325,13 @@ const Apply = () => {
         <ArrowLeft className="h-4 w-4" aria-hidden="true" /> Back
       </button>
       <SectionHeading eyebrow="Application · Ajnabi (Foreigner)" title="Start your eVisa application" />
+      <div className="mt-6 flex items-start gap-3 rounded-sm border border-accent/40 bg-secondary/60 px-4 py-3 text-sm text-foreground">
+        <Clock className="h-4 w-4 text-accent mt-0.5 shrink-0" aria-hidden="true" />
+        <p>
+          <strong className="text-primary">Processing time: {AJNABI_OPTION.processingTime}.</strong>{" "}
+          Non-Somali applications are processed within {AJNABI_OPTION.processingTime} once your complete documents are received.
+        </p>
+      </div>
 
       {/* Stepper */}
       <div className="mt-10 grid grid-cols-4 md:grid-cols-8 gap-2">
@@ -357,7 +364,7 @@ const Apply = () => {
                 Consent required to continue
               </div>
               <Check2
-                label="I request immediate performance of services and consent to the processing of my passport photo (biometric data) for my eTAS application. *"
+                label="I request immediate performance of services and consent to the processing of my passport photo (biometric data) for my eVisa application. *"
                 checked={form.selfieConsent}
                 onChange={(v) => { set("selfieConsent", v); set("immediatePerformance", v); }}
                 error={errors.selfieConsent}
@@ -521,6 +528,7 @@ const Apply = () => {
             <p className="text-muted-foreground">
               By submitting, you confirm all information provided is accurate. Submission incurs a one-time
               processing fee of <strong className="text-primary">{formatCheckoutTotal(AJNABI_OPTION.fee, AJNABI_OPTION.currency)}</strong>.
+              Expected processing time: <strong className="text-primary">{AJNABI_OPTION.processingTime}</strong>.
             </p>
             <Check2
               label="I agree to the Terms of Service and Privacy Policy and confirm my information is correct. *"

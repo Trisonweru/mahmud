@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Search, Download, Loader2, Eye, Copy, ChevronDown, ChevronRight, X, RotateCcw, MessageCircle } from "lucide-react";
+import { ArrowLeft, Search, Download, Loader2, Eye, Copy, ChevronDown, ChevronRight, X, RotateCcw, MessageCircle } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { PaymentRef } from "@/components/admin/PaymentRef";
 import { SiteBadge, SiteSelect } from "@/components/admin/SiteBadge";
@@ -178,7 +178,7 @@ function ApplicationsPage() {
 
       <div className="mt-6 space-y-3 rounded-sm border border-border bg-card p-4 shadow-card">
         <div className="flex flex-wrap items-center gap-3">
-          <div className="flex min-w-0 flex-1 items-center gap-2 rounded-sm border border-input bg-background px-3 py-1.5 text-sm sm:flex-none">
+          <div className="flex min-w-0 flex-1 basis-full items-center gap-2 rounded-sm border border-input bg-background px-3 py-2 text-sm sm:basis-auto sm:flex-none sm:py-1.5">
             <Search className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
             <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search name, reference, email, passport…" className="min-w-0 flex-1 bg-transparent outline-none placeholder:text-muted-foreground/70 sm:w-64" />
           </div>
@@ -224,7 +224,7 @@ function ApplicationsPage() {
             <button
               type="button"
               onClick={() => setOpenMonths(s => ({ ...s, [group.key]: !s[group.key] }))}
-              className="flex w-full items-center justify-between gap-3 border-b border-border bg-secondary/50 px-6 py-3 text-left hover:bg-secondary"
+              className="flex w-full items-center justify-between gap-3 border-b border-border bg-secondary/50 px-4 py-3 text-left hover:bg-secondary sm:px-6"
             >
               <div className="flex items-center gap-2">
                 {isOpen ? <ChevronDown className="h-4 w-4 text-accent" /> : <ChevronRight className="h-4 w-4 text-muted-foreground" />}
@@ -235,16 +235,16 @@ function ApplicationsPage() {
             {isOpen && (
             <div className="divide-y divide-border">
               {group.items.map(a => (
-                <div key={a.id} className="px-6 py-5 even:bg-secondary/10 hover:bg-secondary/20 transition-colors">
-                  <div className="flex items-start justify-between gap-4">
+                <div key={a.id} className="px-4 py-4 even:bg-secondary/10 hover:bg-secondary/20 transition-colors sm:px-6 sm:py-5">
+                  <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
                     <div className="min-w-0">
-                      <div className="font-semibold text-foreground">{a.full_name}</div>
+                      <div className="break-words font-semibold text-foreground">{a.full_name}</div>
                       <div className="mt-0.5 text-[11px] text-muted-foreground">
                         <Link to="/applications/$id" params={{ id: a.id }} className="font-mono text-primary hover:text-accent">{a.reference}</Link>
                         {" · "}{new Date(a.submitted_at).toLocaleDateString()}
                       </div>
                     </div>
-                    <div className="flex shrink-0 flex-wrap items-center justify-end gap-2">
+                    <div className="flex flex-wrap items-center gap-2 sm:justify-end">
                       <SiteBadge site={a.source_site} />
                       <span className="text-[10px] uppercase tracking-wider text-muted-foreground">{a.type === "express" ? "Quick-apply" : "Guided form"}</span>
                       <span className={`rounded-sm px-2 py-0.5 text-[10px] uppercase tracking-wider font-semibold ${a.processing_speed === "express" ? "bg-accent/15 text-accent" : "bg-secondary text-foreground"}`}>
@@ -252,12 +252,12 @@ function ApplicationsPage() {
                       </span>
                       <StatusBadge status={a.status} />
                       {a.paid
-                        ? <span className="rounded-sm bg-success/15 px-2 py-0.5 text-[10px] uppercase tracking-wider text-success">✓ {formatMoney(Number(a.fee), a.currency)}</span>
+                        ? <span className="rounded-sm bg-success/15 px-2 py-0.5 text-[10px] uppercase tracking-wider text-success">✓ {isSuperAdmin ? formatMoney(Number(a.fee), a.currency) : "Paid"}</span>
                         : <span className="rounded-sm bg-border px-2 py-0.5 text-[10px] uppercase tracking-wider text-muted-foreground">Payment pending</span>}
                     </div>
                   </div>
 
-                  <dl className="mt-3 grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-3 lg:grid-cols-6">
+                  <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-3 sm:grid-cols-3 sm:gap-x-6 lg:grid-cols-6">
                     <div>
                       <dt className="text-[10px] uppercase tracking-wider text-muted-foreground">Nationality</dt>
                       <dd className="mt-0.5 text-sm text-foreground">{isPlaceholderNationality(a) ? "Not provided — see passport" : a.nationality}</dd>
@@ -338,7 +338,7 @@ function ApplicationsPage() {
                         type="button"
                         disabled={busyStatus === a.id}
                         onClick={() => moveToQueue(a)}
-                        className="ml-auto inline-flex items-center gap-1 rounded-sm border border-border bg-card px-2.5 py-1.5 text-[10px] uppercase tracking-wider text-muted-foreground hover:border-warning hover:text-warning disabled:opacity-50"
+                        className="inline-flex items-center gap-1 rounded-sm border border-border bg-card px-2.5 py-1.5 text-[10px] uppercase tracking-wider text-muted-foreground hover:border-warning sm:ml-auto hover:text-warning disabled:opacity-50"
                         title="Return to Queue"
                       >
                         <RotateCcw className="h-3 w-3" /> Return to Queue
@@ -355,7 +355,7 @@ function ApplicationsPage() {
       </div>
 
       <Sheet open={!!viewing} onOpenChange={(o) => !o && setViewing(null)}>
-        <SheetContent side="right" className="w-full sm:max-w-xl overflow-y-auto">
+        <SheetContent side="right" hideCloseOnMobile className="w-full sm:max-w-xl overflow-y-auto">
           {viewing && (
             <>
               <SheetHeader>
@@ -408,7 +408,7 @@ function ApplicationsPage() {
                   <DetailRow label="Processing speed" value={viewing.processing_speed === "express" ? "Express (5-6hr)" : "Standard"} onCopy={copy} />
                   {viewing.applicant_type && <DetailRow label="Applicant type" value={viewing.applicant_type === "ajnabi" ? "Foreigner (Ajnabi)" : "Diaspora (Qurba-Joog)"} onCopy={copy} />}
                   {viewing.sponsor_code && <DetailRow label="Sponsor code" value={viewing.sponsor_code} onCopy={copy} mono />}
-                  <DetailRow label="Fee" value={formatMoney(Number(viewing.fee), viewing.currency)} onCopy={copy} />
+                  {isSuperAdmin && <DetailRow label="Fee" value={formatMoney(Number(viewing.fee), viewing.currency)} onCopy={copy} />}
                   <DetailRow label="Payment" value={viewing.paid ? "Paid" : "Not paid"} />
                   {viewing.etas_reference && <DetailRow label="ETAS reference" value={viewing.etas_reference} onCopy={copy} mono />}
                 </DetailGroup>
@@ -438,6 +438,16 @@ function ApplicationsPage() {
                     </div>
                   )}
                 </div>
+              </div>
+              {/* Back button pinned to the bottom of the panel — easy to reach with a thumb on phones. */}
+              <div className="sticky bottom-0 z-10 -mx-6 -mb-6 mt-8 border-t border-border bg-background/95 px-6 py-3 backdrop-blur">
+                <button
+                  type="button"
+                  onClick={() => setViewing(null)}
+                  className="flex min-h-12 w-full items-center justify-center gap-2 rounded-sm bg-gradient-navy px-4 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-primary-foreground shadow-card hover:shadow-elegant"
+                >
+                  <ArrowLeft className="h-4 w-4" /> Back to applications
+                </button>
               </div>
             </>
           )}

@@ -11,6 +11,7 @@ import {
   X,
   RotateCcw,
   MessageCircle,
+  ArrowLeft,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { PaymentRef } from "@/components/admin/PaymentRef";
@@ -257,7 +258,7 @@ function ApplicationsPage() {
 
       <div className="mt-6 space-y-3 rounded-sm border border-border bg-card p-4 shadow-card">
         <div className="flex flex-wrap items-center gap-3">
-          <div className="flex min-w-0 flex-1 items-center gap-2 rounded-sm border border-input bg-background px-3 py-1.5 text-sm sm:flex-none">
+          <div className="flex min-w-0 flex-1 basis-full items-center gap-2 rounded-sm border border-input bg-background px-3 py-2 text-sm sm:basis-auto sm:flex-none sm:py-1.5">
             <Search className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
             <input
               value={q}
@@ -359,7 +360,7 @@ function ApplicationsPage() {
                         key={a.id}
                         className="px-6 py-5 even:bg-secondary/10 hover:bg-secondary/20 transition-colors"
                       >
-                        <div className="flex items-start justify-between gap-4">
+                        <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
                           <div className="min-w-0">
                             <div className="font-semibold text-foreground">{a.full_name}</div>
                             <div className="mt-0.5 text-[11px] text-muted-foreground">
@@ -374,7 +375,7 @@ function ApplicationsPage() {
                               {new Date(a.submitted_at).toLocaleDateString()}
                             </div>
                           </div>
-                          <div className="flex shrink-0 flex-wrap items-center justify-end gap-2">
+                          <div className="flex flex-wrap items-center gap-2 sm:justify-end">
                             <span className="text-[10px] uppercase tracking-wider text-muted-foreground">
                               {a.type === "express" ? "Quick-apply" : "Guided form"}
                             </span>
@@ -386,7 +387,7 @@ function ApplicationsPage() {
                             <StatusBadge status={a.status} />
                             {a.paid ? (
                               <span className="rounded-sm bg-success/15 px-2 py-0.5 text-[10px] uppercase tracking-wider text-success">
-                                ✓ {formatMoney(Number(a.fee), a.currency)}
+                                ✓ {isSuperAdmin ? formatMoney(Number(a.fee), a.currency) : "Paid"}
                               </span>
                             ) : (
                               <span className="rounded-sm bg-border px-2 py-0.5 text-[10px] uppercase tracking-wider text-muted-foreground">
@@ -396,7 +397,7 @@ function ApplicationsPage() {
                           </div>
                         </div>
 
-                        <dl className="mt-3 grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-3 lg:grid-cols-6">
+                        <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-3 sm:grid-cols-3 sm:gap-x-6 lg:grid-cols-6">
                           <div>
                             <dt className="text-[10px] uppercase tracking-wider text-muted-foreground">
                               Nationality
@@ -532,7 +533,7 @@ function ApplicationsPage() {
       </div>
 
       <Sheet open={!!viewing} onOpenChange={(o) => !o && setViewing(null)}>
-        <SheetContent side="right" className="w-full sm:max-w-xl overflow-y-auto">
+        <SheetContent side="right" hideCloseOnMobile className="w-full sm:max-w-xl overflow-y-auto">
           {viewing && (
             <>
               <SheetHeader>
@@ -631,11 +632,13 @@ function ApplicationsPage() {
                     value={viewing.processing_speed === "express" ? "Express (5-6hr)" : "Standard"}
                     onCopy={copy}
                   />
-                  <DetailRow
-                    label="Fee"
-                    value={formatMoney(Number(viewing.fee), viewing.currency)}
-                    onCopy={copy}
-                  />
+                  {isSuperAdmin && (
+                    <DetailRow
+                      label="Fee"
+                      value={formatMoney(Number(viewing.fee), viewing.currency)}
+                      onCopy={copy}
+                    />
+                  )}
                   <DetailRow label="Payment" value={viewing.paid ? "Paid" : "Not paid"} />
                   {viewing.etas_reference && (
                     <DetailRow
@@ -685,6 +688,16 @@ function ApplicationsPage() {
                     </div>
                   )}
                 </div>
+              </div>
+              {/* Back button pinned to the bottom of the panel — easy to reach with a thumb on phones. */}
+              <div className="sticky bottom-0 z-10 -mx-6 -mb-6 mt-8 border-t border-border bg-background/95 px-6 py-3 backdrop-blur">
+                <button
+                  type="button"
+                  onClick={() => setViewing(null)}
+                  className="flex min-h-12 w-full items-center justify-center gap-2 rounded-sm bg-gradient-navy px-4 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-primary-foreground shadow-card hover:shadow-elegant"
+                >
+                  <ArrowLeft className="h-4 w-4" /> Back to applications
+                </button>
               </div>
             </>
           )}

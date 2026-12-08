@@ -53,9 +53,9 @@ function AuthenticatedLayout() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-background">
+    <div className="flex min-h-screen w-full max-w-[100vw] flex-col bg-background">
       <TopNav />
-      <main className="flex-1 pt-14">
+      <main className="w-full min-w-0 flex-1 overflow-x-clip pt-14">
         <Outlet />
       </main>
     </div>

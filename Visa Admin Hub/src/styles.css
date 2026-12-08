@@ -107,6 +107,16 @@
     font-family: var(--font-serif);
     letter-spacing: -0.01em;
   }
+  /* Layout safety (5.1): grid/flex children may shrink below their content width, so long
+     emails, references and names wrap inside their own cell instead of spilling over the
+     next column or being clipped at the screen edge. */
+  .grid > * { min-width: 0; }
+  svg { flex-shrink: 0; }
+  input, select, textarea, button { max-width: 100%; }
+  dd, dt, td, th, p, h1, h2, h3, li, label { overflow-wrap: break-word; }
+  dd { overflow-wrap: anywhere; }
+  th { white-space: nowrap; }
+  img, video, iframe { max-width: 100%; }
 }
 
 @layer utilities {

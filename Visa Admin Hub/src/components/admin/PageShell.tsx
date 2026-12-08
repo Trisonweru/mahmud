@@ -21,9 +21,9 @@ interface PageHeaderProps {
 export function PageHeader({ eyebrow, title, action, meta }: PageHeaderProps) {
   return (
     <div className="flex flex-wrap items-start justify-between gap-4">
-      <div>
+      <div className="min-w-0">
         {eyebrow && <div className="text-[10px] uppercase tracking-[0.22em] text-accent">{eyebrow}</div>}
-        <h1 className="mt-1 font-serif text-4xl text-foreground">{title}</h1>
+        <h1 className="mt-1 font-serif text-3xl text-foreground sm:text-4xl">{title}</h1>
         <div className="gold-divider mt-3" />
         {meta && <div className="mt-2 text-sm text-muted-foreground">{meta}</div>}
       </div>

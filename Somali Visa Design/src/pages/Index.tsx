@@ -1,5 +1,5 @@
-import { Fragment, useState, useMemo } from "react";
-import { useNavigate, Link } from "react-router-dom";
+import { Fragment, useEffect, useState, useMemo } from "react";
+import { useNavigate, Link, useLocation } from "react-router-dom";
 import { PageSEO } from "@/components/PageSEO";
 import { SectionHeading } from "@/components/SectionHeading";
 import { COUNTRIES } from "@/data/countries";
@@ -157,8 +157,13 @@ const renderSection = (key: HomeSection) => {
               <p className="mt-3 font-serif italic text-xl text-primary-foreground/80">{home.cta.somali}</p>
               <p className="mt-4 text-primary-foreground/70 max-w-xl mx-auto">{home.cta.body}</p>
               <a
-                href="#top"
-                onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); }}
+                href="#apply-options"
+                onClick={(e) => {
+                  e.preventDefault();
+                  const el = document.getElementById("apply-options");
+                  if (el && el.offsetParent !== null) el.scrollIntoView({ behavior: "smooth", block: "start" });
+                  else window.scrollTo({ top: 0, behavior: "smooth" });
+                }}
                 className="mt-10 inline-flex items-center gap-2 rounded-sm bg-gradient-gold px-8 py-4 text-sm font-medium text-accent-foreground shadow-gold hover:shadow-elegant transition-smooth"
               >
                 {home.cta.button} <ArrowRight className="h-4 w-4" />
@@ -174,6 +179,11 @@ const Index = () => {
   const navigate = useNavigate();
   const [showQurba, setShowQurba] = useState(false);
   const [speed, setSpeed] = useState<ProcessingSpeed>("standard");
+  const location = useLocation();
+  // Links like "Apply" on country pages land on /#apply-options — always show the 3 choices.
+  useEffect(() => {
+    if (location.hash === "#apply-options") setShowQurba(false);
+  }, [location.hash, location.key]);
   const countries = useMemo(() => COUNTRIES, []);
 
   // Qurba-Joog quick-form state
@@ -372,7 +382,7 @@ const Index = () => {
         <div className="container py-12 md:py-16">
 
           {/* Three choice cards — Standard, Express, then Ajnabi guided form */}
-          <div className={`grid md:grid-cols-3 gap-6 max-w-6xl mx-auto ${showQurba ? "hidden" : ""}`}>
+          <div id="apply-options" className={`scroll-mt-24 grid md:grid-cols-3 gap-6 max-w-6xl mx-auto ${showQurba ? "hidden" : ""}`}>
             {/* Qurba-Joog (diaspora) — Option 1 · Standard */}
             <button
               type="button"
@@ -652,7 +662,7 @@ const Index = () => {
                 <input type="checkbox" required className="mt-1 accent-[hsl(var(--accent))]" />
                 <span>
                   I request immediate performance of services and consent to the processing of my
-                  passport photo (biometric data) for my eTAS application.
+                  passport photo (biometric data) for my eVisa application.
                   <span className="block mt-1 italic text-muted-foreground">
                     By checking this box, you confirm that you have read and agree to our{" "}
                     <Link to="/terms" className="text-accent underline">Terms of Service</Link>,{" "}

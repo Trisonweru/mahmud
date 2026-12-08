@@ -32,8 +32,8 @@ function localDateKey(d: Date): string {
 }
 
 function PaymentsPage() {
-  const { isAdmin } = useAuth();
-  return isAdmin ? <PaymentsContent /> : <AccessDenied requiredRole="admin" />;
+  const { isSuperAdmin } = useAuth();
+  return isSuperAdmin ? <PaymentsContent /> : <AccessDenied requiredRole="super admin" />;
 }
 
 function PaymentsContent() {
@@ -208,7 +208,7 @@ function PaymentsContent() {
           <div className="border-b border-destructive/20 px-5 py-3 text-[10px] uppercase tracking-[0.2em] text-destructive">
             Pending refund requests ({pendingRefunds.length})
           </div>
-          <table className="w-full text-sm">
+          <div className="overflow-x-auto"><table className="w-full min-w-[560px] text-sm">
             <thead className="border-b border-destructive/20 text-[10px] uppercase tracking-wider text-muted-foreground">
               <tr>
                 <th className="px-5 py-2 text-left font-medium">Reference</th>
@@ -239,14 +239,14 @@ function PaymentsContent() {
                 </tr>
               ))}
             </tbody>
-          </table>
+          </table></div>
         </div>
       )}
 
       {/* Filters */}
       <div className="mt-5 rounded-sm border border-border bg-card p-4 shadow-card">
         <div className="flex flex-wrap items-center gap-3">
-          <div className="flex min-w-0 flex-1 items-center gap-2 rounded-sm border border-input bg-background px-3 py-1.5 text-sm sm:flex-none">
+          <div className="flex min-w-0 flex-1 basis-full items-center gap-2 rounded-sm border border-input bg-background px-3 py-2 text-sm sm:basis-auto sm:flex-none sm:py-1.5">
             <Search className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
             <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search name, reference, email…" className="min-w-0 flex-1 bg-transparent outline-none placeholder:text-muted-foreground/70 sm:w-56" />
           </div>
@@ -280,7 +280,7 @@ function PaymentsContent() {
 
       {/* Transaction table */}
       <div className="mt-5 overflow-hidden rounded-sm border border-border bg-card shadow-card">
-        <div className="flex items-center justify-between border-b border-border px-6 py-3">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border px-4 py-3 sm:px-6">
           <div>
             <div className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
               Transactions · {activePeriod.label}
@@ -296,7 +296,7 @@ function PaymentsContent() {
           </button>
         </div>
         <div className="overflow-x-auto">
-          <table className="w-full text-sm">
+          <table className="w-full min-w-[720px] text-sm">
             <thead className="border-b border-border bg-secondary/50 text-[11px] uppercase tracking-wider text-muted-foreground">
               <tr>
                 <th className="px-6 py-3 text-left font-medium">Reference</th>

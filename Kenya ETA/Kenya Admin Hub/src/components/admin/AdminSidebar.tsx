@@ -27,16 +27,16 @@ import {
 import { useAuth } from "@/hooks/useAuth";
 
 const allOperations = [
-  { title: "Dashboard", url: "/", icon: LayoutDashboard, minRole: "officer" },
-  { title: "Applications", url: "/applications", icon: FileText, minRole: "officer" },
   { title: "Submission queue", url: "/queue", icon: AlertTriangle, minRole: "officer" },
+  { title: "Applications", url: "/applications", icon: FileText, minRole: "officer" },
+  { title: "Dashboard", url: "/", icon: LayoutDashboard, minRole: "super_admin" },
   { title: "Notifications", url: "/notifications", icon: Bell, minRole: "officer" },
   { title: "Customers", url: "/customers", icon: Users, minRole: "admin" },
-  { title: "Payments", url: "/payments", icon: CreditCard, minRole: "admin" },
+  { title: "Payments", url: "/payments", icon: CreditCard, minRole: "super_admin" },
 ] as const;
 
 const allInsights = [
-  { title: "Analytics", url: "/analytics", icon: BarChart3, minRole: "admin" },
+  { title: "Analytics", url: "/analytics", icon: BarChart3, minRole: "officer" },
   { title: "Settings", url: "/settings", icon: Settings, minRole: "super_admin" },
 ] as const;
 
@@ -68,7 +68,7 @@ export function AdminSidebar() {
   return (
     <Sidebar collapsible="icon">
       <SidebarHeader className="border-b border-sidebar-border">
-        <Link to="/" className="flex items-center gap-3 px-2 py-3">
+        <Link to="/queue" className="flex items-center gap-3 px-2 py-3">
           <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-gradient-gold shadow-gold">
             <ShieldCheck className="h-4 w-4 text-primary" />
           </div>

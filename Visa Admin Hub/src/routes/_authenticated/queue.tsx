@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { AlertTriangle, Check, Clock, Download, Copy, Eye, Loader2, Lock, Search, ShieldAlert, X, FolderOpen, Folder, XCircle, MessageCircle } from "lucide-react";
+import { AlertTriangle, ArrowLeft, Check, Clock, Download, Copy, Eye, Loader2, Lock, Search, ShieldAlert, X, FolderOpen, Folder, XCircle, MessageCircle } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { SiteBadge, SiteSelect } from "@/components/admin/SiteBadge";
 import type { SiteFilterValue } from "@/lib/sites";
@@ -310,7 +310,7 @@ function QueuePage() {
 
       <div className="mt-6 rounded-sm border border-border bg-card p-4 shadow-card">
         <div className="flex flex-wrap items-center gap-3">
-          <div className="flex min-w-0 flex-1 items-center gap-2 rounded-sm border border-input bg-background px-3 py-1.5 text-sm sm:flex-none">
+          <div className="flex min-w-0 flex-1 basis-full items-center gap-2 rounded-sm border border-input bg-background px-3 py-2 text-sm sm:basis-auto sm:flex-none sm:py-1.5">
             <Search className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
             <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search name, reference, passport…" className="min-w-0 flex-1 bg-transparent outline-none placeholder:text-muted-foreground/70 sm:w-56" />
           </div>
@@ -329,7 +329,7 @@ function QueuePage() {
               <X className="h-3 w-3" /> Clear
             </button>
           )}
-          <span className="ml-auto text-xs text-muted-foreground">{filteredApps.length} of {apps.length} shown</span>
+          <span className="w-full text-xs text-muted-foreground sm:ml-auto sm:w-auto">{filteredApps.length} of {apps.length} shown</span>
         </div>
       </div>
 
@@ -355,11 +355,11 @@ function QueuePage() {
 
           return (
             <div key={a.id} className={`rounded-sm border bg-card shadow-card ${overdue ? "border-warning/50" : isClaimedByOther ? "border-destructive/30" : "border-border"}`}>
-              <div className="flex items-start justify-between gap-4 px-6 pt-5">
+              <div className="flex flex-col gap-2 px-4 pt-4 sm:flex-row sm:items-start sm:justify-between sm:gap-4 sm:px-6 sm:pt-5">
                 <div className="min-w-0">
-                  <div className="font-semibold text-foreground">{a.full_name}</div>
+                  <div className="break-words font-semibold text-foreground">{a.full_name}</div>
                 </div>
-                <div className="flex shrink-0 flex-wrap items-center justify-end gap-2">
+                <div className="flex flex-wrap items-center gap-2 sm:justify-end">
                   {isClaimedByOther && (
                     <span className="inline-flex items-center gap-1 rounded-sm border border-destructive/40 bg-destructive/5 px-2 py-0.5 text-[10px] uppercase tracking-wider text-destructive">
                       <Lock className="h-3 w-3" /> In progress by {claimerName}
@@ -373,7 +373,7 @@ function QueuePage() {
                   <SiteBadge site={a.source_site} />
                   <span className="text-[10px] uppercase tracking-wider text-muted-foreground">{a.type === "express" ? "Quick-apply" : "Guided form"}</span>
                   <span className={`rounded-sm px-2 py-0.5 text-[10px] uppercase tracking-wider font-semibold ${a.processing_speed === "express" ? "bg-accent/15 text-accent" : "bg-secondary text-foreground"}`}>
-                    {a.processing_speed === "express" ? "Express" : "Standard"} · {formatMoney(Number(a.fee), a.currency)}
+                    {a.processing_speed === "express" ? "Express" : "Standard"}{isSuperAdmin && <> · {formatMoney(Number(a.fee), a.currency)}</>}
                   </span>
                   {a.paid
                     ? <span className="rounded-sm bg-success/15 px-2 py-0.5 text-[10px] uppercase tracking-wider text-success">✓ Paid</span>
@@ -385,7 +385,7 @@ function QueuePage() {
                 </div>
               </div>
 
-              <dl className="mt-4 grid grid-cols-2 gap-x-6 gap-y-3 px-6 sm:grid-cols-3 lg:grid-cols-6">
+              <dl className="mt-4 grid grid-cols-2 gap-x-4 gap-y-3 px-4 sm:grid-cols-3 sm:gap-x-6 sm:px-6 lg:grid-cols-6">
                 <div>
                   <dt className="text-[10px] uppercase tracking-wider text-muted-foreground">Reference</dt>
                   <dd className="mt-0.5 font-mono text-xs"><Link to="/applications/$id" params={{ id: a.id }} className="text-primary hover:text-accent">{a.reference}</Link></dd>
@@ -461,7 +461,7 @@ function QueuePage() {
                 </div>
               </dl>
 
-              <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-border px-6 py-4">
+              <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-border px-4 pb-5 pt-4 sm:px-6">
                 {isClaimedByOther ? (
                   <>
                     <div className="inline-flex items-center gap-1.5 rounded-sm border border-destructive/40 bg-destructive/5 px-2.5 py-1.5 text-[10px] uppercase tracking-wider text-destructive">
@@ -534,31 +534,36 @@ function QueuePage() {
                     Info Required — select source above
                   </span>
                 )}
-                <button
-                  onClick={() => rejectApplication(a)}
-                  disabled={isBusy}
-                  className="inline-flex items-center gap-1 rounded-sm border border-destructive/40 bg-destructive/5 px-2.5 py-1.5 text-[10px] uppercase tracking-wider text-destructive hover:bg-destructive/10 disabled:opacity-50"
-                >
-                  <XCircle className="h-3 w-3" /> {a.paid ? "Reject / Refund" : "Reject"}
-                </button>
-                <div className="ml-auto flex items-center gap-1.5">
+                <div className="flex w-full items-center gap-1.5 sm:ml-auto sm:w-auto">
                   <input
                     type="text"
                     placeholder="ETAS reference number"
                     value={etasRefs[a.id] ?? ""}
                     onChange={(e) => setEtasRefs(prev => ({ ...prev, [a.id]: e.target.value }))}
                     disabled={isClaimedByOther && !isSuperAdmin}
-                    className="w-44 rounded-sm border border-input bg-background px-2.5 py-1.5 text-xs disabled:opacity-50"
+                    className="min-w-0 flex-1 rounded-sm border border-input bg-background px-2.5 py-1.5 text-xs disabled:opacity-50 sm:w-44 sm:flex-none"
                   />
                   <button
                     onClick={() => submitEtas(a)}
                     disabled={isBusy || !(etasRefs[a.id] ?? "").trim() || (isClaimedByOther && !isSuperAdmin)}
-                    className="inline-flex items-center gap-1 rounded-sm bg-gradient-gold px-3 py-1.5 text-[11px] uppercase tracking-wider text-primary shadow-gold disabled:opacity-50"
+                    className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-sm bg-gradient-gold px-3 py-1.5 text-[11px] uppercase tracking-wider text-primary shadow-gold disabled:opacity-50"
                   >
                     {isBusy ? <Loader2 className="h-3 w-3 animate-spin" /> : <Check className="h-3 w-3" />}
                     Submit to ETAS
                   </button>
                 </div>
+              </div>
+
+              {/* Destructive action kept on its own row, well away from the everyday buttons,
+                  so it can't be tapped by accident on a phone. */}
+              <div className="flex justify-end border-t border-dashed border-destructive/25 bg-destructive/[0.02] px-4 py-3 sm:px-6">
+                <button
+                  onClick={() => rejectApplication(a)}
+                  disabled={isBusy}
+                  className="inline-flex items-center gap-1 rounded-sm border border-destructive/40 bg-destructive/5 px-3 py-2 text-[10px] uppercase tracking-wider text-destructive hover:bg-destructive/10 disabled:opacity-50"
+                >
+                  <XCircle className="h-3 w-3" /> {a.paid ? "Reject / Refund" : "Reject"}
+                </button>
               </div>
             </div>
           );
@@ -566,7 +571,7 @@ function QueuePage() {
       </div>
 
       <Sheet open={!!viewing} onOpenChange={(o) => !o && closeViewing()}>
-        <SheetContent side="right" className="w-full sm:max-w-xl overflow-y-auto">
+        <SheetContent side="right" hideCloseOnMobile className="w-full sm:max-w-xl overflow-y-auto">
           {viewing && (
             <>
               <SheetHeader>
@@ -629,7 +634,7 @@ function QueuePage() {
                   <DetailRow label="Processing speed" value={viewing.processing_speed === "express" ? "Express (5-6hr)" : "Standard"} onCopy={copy} />
                   {viewing.applicant_type && <DetailRow label="Applicant type" value={viewing.applicant_type === "ajnabi" ? "Foreigner (Ajnabi)" : "Diaspora (Qurba-Joog)"} onCopy={copy} />}
                   {viewing.sponsor_code && <DetailRow label="Sponsor code" value={viewing.sponsor_code} onCopy={copy} mono />}
-                  <DetailRow label="Fee" value={formatMoney(Number(viewing.fee), viewing.currency)} onCopy={copy} />
+                  {isSuperAdmin && <DetailRow label="Fee" value={formatMoney(Number(viewing.fee), viewing.currency)} onCopy={copy} />}
                   <DetailRow label="Payment" value={viewing.paid ? "Paid" : "Not paid"} />
                 </DetailGroup>
 
@@ -677,6 +682,16 @@ function QueuePage() {
                     </div>
                   )}
                 </div>
+              </div>
+              {/* Back button pinned to the bottom of the panel — easy to reach with a thumb on phones. */}
+              <div className="sticky bottom-0 z-10 -mx-6 -mb-6 mt-8 border-t border-border bg-background/95 px-6 py-3 backdrop-blur">
+                <button
+                  type="button"
+                  onClick={closeViewing}
+                  className="flex min-h-12 w-full items-center justify-center gap-2 rounded-sm bg-gradient-navy px-4 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-primary-foreground shadow-card hover:shadow-elegant"
+                >
+                  <ArrowLeft className="h-4 w-4" /> Back to Applications Queue
+                </button>
               </div>
             </>
           )}

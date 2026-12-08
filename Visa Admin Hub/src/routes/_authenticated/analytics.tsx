@@ -16,11 +16,13 @@ export const Route = createFileRoute("/_authenticated/analytics")({
 });
 
 function AnalyticsPage() {
-  const { isAdmin } = useAuth();
-  return isAdmin ? <AnalyticsContent /> : <AccessDenied requiredRole="admin" />;
+  // All staff (officers, admins, super admins) see volumes; revenue is super-admin only.
+  const { isStaff, isSuperAdmin } = useAuth();
+  return isStaff ? <AnalyticsContent showRevenue={isSuperAdmin} /> : <AccessDenied requiredRole="officer" />;
 }
 
-function AnalyticsContent() {
+/** Revenue figures are for super admins only; officers/admins see volumes. */
+function AnalyticsContent({ showRevenue }: { showRevenue: boolean }) {
   const [apps, setApps] = useState<Application[]>([]);
   useEffect(() => {
     supabase.from("applications").select("*").then(({ data }) => setApps((data ?? []) as Application[]));
@@ -40,9 +42,9 @@ function AnalyticsContent() {
       <PageHeader eyebrow="Insights" title="Analytics" />
       <div className="mt-6">
         <Card title="By website">
-          <table className="w-full text-sm">
+          <div className="overflow-x-auto"><table className="w-full min-w-[420px] text-sm">
             <thead className="border-b border-border text-[11px] uppercase tracking-wider text-muted-foreground">
-              <tr><th className="py-2 text-left">Website</th><th className="py-2 text-right">Applications</th><th className="py-2 text-right">Paid</th><th className="py-2 text-right">Gross revenue</th></tr>
+              <tr><th className="py-2 text-left">Website</th><th className="py-2 text-right">Applications</th><th className="py-2 text-right">Paid</th>{showRevenue && <th className="py-2 text-right">Gross revenue</th>}</tr>
             </thead>
             <tbody>
               {bySite.map(s => (
@@ -50,11 +52,11 @@ function AnalyticsContent() {
                   <td className="py-2">{s.label}</td>
                   <td className="py-2 text-right">{s.applications}</td>
                   <td className="py-2 text-right">{s.paid}</td>
-                  <td className="py-2 text-right">{formatCurrencyTotals(s.revenue)}</td>
+                  {showRevenue && <td className="py-2 text-right">{formatCurrencyTotals(s.revenue)}</td>}
                 </tr>
               ))}
             </tbody>
-          </table>
+          </table></div>
         </Card>
       </div>
       <div className="mt-6 flex items-center gap-3">
@@ -75,7 +77,7 @@ function AnalyticsContent() {
 
 function Card({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="rounded-sm border border-border bg-card p-6 shadow-card">
+    <div className="rounded-sm border border-border bg-card p-4 shadow-card sm:p-6">
       <div className="font-serif text-xl text-foreground">{title}</div>
       <div className="mt-4">{children}</div>
     </div>

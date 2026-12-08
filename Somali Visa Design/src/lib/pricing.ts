@@ -46,7 +46,7 @@ export const AJNABI_OPTION = {
   option: 3 as const,
   fee: 64,
   currency: "gbp" as Currency,
-  processingTime: "24–72 hours",
+  processingTime: "5–10 working days",
 };
 
 export const CURRENCY_SYMBOL: Record<Currency, string> = { gbp: "£", usd: "$" };

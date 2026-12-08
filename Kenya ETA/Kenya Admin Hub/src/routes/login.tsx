@@ -75,7 +75,7 @@ function LoginPage() {
 
   useEffect(() => {
     if (!loading && session && mode !== "set_password" && !INITIAL_INVITE_OR_RECOVERY) {
-      nav({ to: "/" });
+      nav({ to: "/queue" });
     }
   }, [loading, session, nav, mode]);
 
@@ -124,7 +124,7 @@ function LoginPage() {
         password: parsed.data.password,
       });
       if (error) throw error;
-      nav({ to: "/" });
+      nav({ to: "/queue" });
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Authentication failed");
     } finally {
@@ -166,7 +166,7 @@ function LoginPage() {
       if (error) throw error;
       recordSet({ data: { kind: INITIAL_IS_RECOVERY ? "recovery" : "invite" } }).catch(() => undefined);
       toast.success(INITIAL_IS_RECOVERY ? "Password updated — you are signed in." : "Password set — welcome to the console!");
-      nav({ to: "/" });
+      nav({ to: "/queue" });
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Failed to set password");
     } finally {
