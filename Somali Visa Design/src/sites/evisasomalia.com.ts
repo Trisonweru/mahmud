@@ -53,7 +53,7 @@ const country = (d: VisaCountryInfo) => {
     seoDescription: `Do ${d.demonym} citizens need a visa for Somalia? Yes. See the eTAS requirements, fees and processing times for applicants in ${d.country}, and apply online.`,
     h1: `Somalia eVisa Guide for ${d.demonym} Passport Holders`,
     intro,
-    cta: `Apply from ${d.country} — ${ajnabiFee}`,
+    cta: `Apply from ${d.country}`,
     detailsEyebrow: "At a glance",
     detailsTitle: `The essentials for ${d.country}`,
     details: [
@@ -63,7 +63,7 @@ const country = (d: VisaCountryInfo) => {
       },
       {
         title: "What you pay",
-        body: `${ajnabiFee} in total. That single price covers everything, with nothing added later.`,
+        body: `Of Somali origin (diaspora): ${standardFee} Standard or ${expressFee} Express. Non-Somali visitors: ${ajnabiFee}. Each price covers everything, with nothing added later.`,
       },
       {
         title: "How long it lasts",
@@ -95,7 +95,7 @@ const country = (d: VisaCountryInfo) => {
       },
       {
         q: "Are there any extra charges on top of the price shown?",
-        a: `No. The ${ajnabiFee} you see covers everything, including our document checks and processing — nothing is added later.`,
+        a: `No. The price for your application type (${standardFee} diaspora Standard, ${expressFee} Express, ${ajnabiFee} non-Somali) covers everything, including our document checks and processing.`,
       },
       {
         q: `Do I have to be in ${d.country} to apply?`,

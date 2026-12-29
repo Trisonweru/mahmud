@@ -5,6 +5,7 @@ import { AJNABI_OPTION, PRICING_TIERS, formatCheckoutTotal } from "@/lib/pricing
 import type { SiteContent } from "./types";
 
 const standardFee = formatCheckoutTotal(PRICING_TIERS.standard.fee, PRICING_TIERS.standard.currency);
+const expressFee = formatCheckoutTotal(PRICING_TIERS.express.fee, PRICING_TIERS.express.currency);
 const ajnabiFee = formatCheckoutTotal(AJNABI_OPTION.fee, AJNABI_OPTION.currency);
 
 const content: SiteContent = {
@@ -254,7 +255,7 @@ const content: SiteContent = {
     seoDescription: `Apply for your Somalia eVisa from ${d.country}. ${d.intro}`,
     h1: `Somalia eVisa for ${d.demonym} Citizens`,
     intro: d.intro,
-    cta: `Start your application — ${ajnabiFee}`,
+    cta: "Start your application",
     detailsEyebrow: "Key Details",
     detailsTitle: `What ${d.demonym} travellers need to know`,
     details: [
@@ -264,7 +265,7 @@ const content: SiteContent = {
       },
       {
         title: "Visa Fee",
-        body: `${ajnabiFee}, all-inclusive. No hidden charges.`,
+        body: `Somali diaspora (Qurba-Joog): ${standardFee} Standard or ${expressFee} Express. Non-Somali (Ajnabi): ${ajnabiFee}. All-inclusive, no hidden charges.`,
       },
       { title: "Validity", body: "Single or multiple-entry options available, valid for up to 180 days from the date of issue." },
     ],
@@ -292,8 +293,8 @@ const content: SiteContent = {
         a: `Non-Somali applications are processed within ${AJNABI_OPTION.processingTime} of receiving your complete documents. Diaspora (Qurba-Joog) applications take ${PRICING_TIERS.standard.processingTime}, and a 5-6 hour Express option is available for urgent travel.`,
       },
       {
-        q: `What does the ${ajnabiFee} fee cover?`,
-        a: `The ${ajnabiFee} fee is all-inclusive: specialist review, document checks and processing. No hidden charges.`,
+        q: `How much is the Somalia eVisa for ${d.demonym} citizens?`,
+        a: `Travellers of Somali origin (Qurba-Joog) pay ${standardFee} for Standard or ${expressFee} for Express. Non-Somali (Ajnabi) applicants pay ${ajnabiFee}. Each fee is all-inclusive: specialist review, document checks and processing.`,
       },
       {
         q: `Can I apply from ${d.country}?`,

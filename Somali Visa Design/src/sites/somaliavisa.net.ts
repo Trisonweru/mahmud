@@ -28,7 +28,7 @@ const regionLine: Record<VisaRegion, string> = {
 
 const country = (d: VisaCountryInfo) => {
   const intro = pick(d.slug, [
-    `Yes — ${d.demonym} passport holders need a Somalia visa, and it is issued online. Send us your passport and a photo from ${d.country} and we handle the rest, usually within ${AJNABI_OPTION.processingTime}.`,
+    `Yes — ${d.demonym} passport holders need a Somalia visa, and it is issued online. Send us your passport and a photo from ${d.country} and we handle the rest: ${PRICING_TIERS.standard.processingTime} for Somali diaspora, ${AJNABI_OPTION.processingTime} for non-Somali visitors.`,
     `Flying to Somalia from ${d.country}? Get your Somalia visa online before you travel. Upload your passport and photo in about a minute; our team checks it and handles the rest.`,
     `A Somalia visa for ${d.demonym} citizens takes minutes to request online. Choose Standard or Express, upload your documents, and track everything on WhatsApp.`,
   ]);
@@ -39,15 +39,15 @@ const country = (d: VisaCountryInfo) => {
   ]);
   return {
     seoTitle: `Somalia Visa for ${d.country}: Apply Online in Minutes`,
-    seoDescription: `${d.demonym} citizens need a Somalia visa. Apply online from ${d.country}: upload your passport and photo, pay ${ajnabiFee}, and get updates on WhatsApp.`,
+    seoDescription: `${d.demonym} citizens need a Somalia visa. Apply online from ${d.country}: upload your passport and photo and get updates on WhatsApp. From ${standardFee}.`,
     h1: `Somalia Visa for ${d.country}`,
     intro,
-    cta: `Get my Somalia visa — ${ajnabiFee}`,
+    cta: "Get my Somalia visa",
     detailsEyebrow: "Quick facts",
     detailsTitle: `Somalia visa from ${d.country} in brief`,
     details: [
-      { title: "Speed", body: `Non-Somali applications: ${AJNABI_OPTION.processingTime}. Express: about 5–6 hours on Somali working days (${expressFee}).` },
-      { title: "Price", body: `${ajnabiFee} all in. No extra charges at checkout.` },
+      { title: "Speed", body: `Diaspora Standard: ${PRICING_TIERS.standard.processingTime}. Non-Somali: ${AJNABI_OPTION.processingTime}. Express: about 5–6 hours on Somali working days (${expressFee}).` },
+      { title: "Price", body: `Somali diaspora: ${standardFee}, or ${expressFee} Express. Non-Somali: ${ajnabiFee}. No extra charges at checkout.` },
       { title: "Stay", body: "Valid for up to 180 days from the date it's issued." },
     ],
     requirementsEyebrow: "What to send",
@@ -74,8 +74,8 @@ const country = (d: VisaCountryInfo) => {
         a: `Express (${expressFee}) — usually about 5–6 hours during Somali working hours. Non-Somali applications take ${AJNABI_OPTION.processingTime}.`,
       },
       {
-        q: `Is ${ajnabiFee} the final price?`,
-        a: "Yes. One price covers everything, with nothing added at checkout.",
+        q: "How much does it cost?",
+        a: `${standardFee} for Somali diaspora (${expressFee} for Express) and ${ajnabiFee} for non-Somali visitors. Nothing is added at checkout.`,
       },
       {
         q: "Can I apply on my phone?",
