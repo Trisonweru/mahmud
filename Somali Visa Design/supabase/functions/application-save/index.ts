@@ -10,7 +10,7 @@ type DocType = "passport" | "photo" | "ticket" | "sponsor" | "other";
 // Standard and Ajnabi charge GBP; Express stays USD.
 const PROCESSING_FEES: Record<"standard" | "express", number> = { standard: 64, express: 150 };
 const PROCESSING_CURRENCIES: Record<"standard" | "express", "gbp" | "usd"> = { standard: "gbp", express: "usd" };
-const AJNABI_FEE = 64; // Option 3 — foreigner guided-form process
+const AJNABI_FEE = 148; // Option 3 — foreigner guided-form process (£150 with the processing fee)
 const AJNABI_CURRENCY = "gbp";
 // Flat card-payment processing fee added at checkout for GBP-charged tiers only —
 // the USD Express tier stays at its stated $150 with no fee added.

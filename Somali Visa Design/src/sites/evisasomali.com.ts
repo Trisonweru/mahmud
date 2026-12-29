@@ -173,7 +173,7 @@ const content: SiteContent = {
       },
       {
         q: "How much does the Somalia eVisa cost?",
-        a: "We offer three processing options: Option 1 Standard (£66, 24–72 hours), Option 2 Express ($150 USD, 5–6 hours), and Option 3 the guided Non-Somali (Ajnabi) application (£66, 5–10 working days). Each is all-inclusive: our specialist preparation, processing and document review, and a £2 payment processing fee (Standard and Ajnabi only), for a single-entry eVisa valid for up to 180 days.",
+        a: "We offer three processing options: Option 1 Standard (£66, 24–72 hours), Option 2 Express ($150 USD, 5–6 hours), and Option 3 the guided Non-Somali (Ajnabi) application (£150, 5–10 working days). Each is all-inclusive: our specialist preparation, processing and document review, and a £2 payment processing fee (Standard and Ajnabi only), for a single-entry eVisa valid for up to 180 days.",
       },
       {
         q: "What documents do I need for a Somalia eVisa?",

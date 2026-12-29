@@ -12,7 +12,7 @@ const Terms = () => (
   />
   <section className="container py-20 max-w-3xl">
     <SectionHeading as="h1" eyebrow="Legal" title="Terms of Service" />
-    <p className="mt-6 text-sm text-muted-foreground">Last Updated: 10 March 2026</p>
+    <p className="mt-6 text-sm text-muted-foreground">Last Updated: 29 December 2026</p>
 
     <div className="mt-10 space-y-8 text-sm leading-relaxed text-foreground/85">
       <Block n="1" title="Service Provider">
@@ -31,7 +31,7 @@ const Terms = () => (
         <ul className="list-disc pl-6 mt-2 space-y-1">
           <li><strong>Option 1 — Standard, £66</strong> (24–72 hour processing) — £64 government/service fee plus a £2 payment processing fee</li>
           <li><strong>Option 2 — Express, $150 USD</strong> (5–6 hour processing, during Somalia working hours)</li>
-          <li><strong>Option 3 — Foreigner (Ajnabi) guided application, £66</strong> (5–10 working days processing) — £64 government/service fee plus a £2 payment processing fee</li>
+          <li><strong>Option 3 — Foreigner (Ajnabi) guided application, £150</strong> (5–10 working days processing) — £148 government/service fee plus a £2 payment processing fee</li>
         </ul>
         Every option includes the official government eTAS fee (forwarded 100% to the
         official government portal) plus our application assistance, document review, and
@@ -85,7 +85,7 @@ const Terms = () => (
 
       <Block n="9" title="Limitation of Liability">
         Our total liability for any claim arising from the use of our services is limited to the
-        total fee you paid us (£66, or $150 USD for Express, depending on the processing option
+        total fee you paid us (£66 for Standard, $150 USD for Express, or £150 for the Foreigner (Ajnabi) guided application, depending on the processing option
         selected). We are not liable for:
         <ul className="list-disc pl-6 mt-2 space-y-1">
           <li>Visa refusals or entry denials by destination authorities</li>

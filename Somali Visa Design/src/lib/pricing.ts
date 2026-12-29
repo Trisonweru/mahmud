@@ -44,7 +44,7 @@ export const PRICING_TIERS: Record<ProcessingSpeed, PricingTier> = {
 // distinct form/process, not a processing-speed choice.
 export const AJNABI_OPTION = {
   option: 3 as const,
-  fee: 64,
+  fee: 148, // + £2 processing fee = £150 at checkout
   currency: "gbp" as Currency,
   processingTime: "5–10 working days",
 };

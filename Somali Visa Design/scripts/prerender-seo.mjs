@@ -21,7 +21,8 @@ import { SITE, OUT_DIR } from "./site.mjs";
 
 const run = promisify(execFile);
 const DIST = OUT_DIR;
-const PORT = 4319;
+// PRERENDER_PORT / PRERENDER_CONCURRENCY let several sites build side by side.
+const PORT = Number(process.env.PRERENDER_PORT ?? 4319);
 const CHROME =
   process.env.CHROME_PATH ?? "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 
@@ -105,7 +106,7 @@ try {
         `http://localhost:${PORT}${route}`,
       ],
       // A headless Chrome occasionally never exits; kill it so the retry can run.
-      { maxBuffer: 32 * 1024 * 1024, timeout: 60_000, killSignal: "SIGKILL" },
+      { maxBuffer: 32 * 1024 * 1024, timeout: 15_000, killSignal: "SIGKILL" },
     );
 
     const head = stdout.match(/<head>([\s\S]*?)<\/head>/)?.[1] ?? "";
@@ -141,16 +142,30 @@ try {
 
   // Several headless Chrome instances at once (each needs its own profile dir).
   const queue = [...ROUTES];
-  const CONCURRENCY = 6;
+  const attempts = new Map();
+  const CONCURRENCY = Number(process.env.PRERENDER_CONCURRENCY ?? 6);
   await Promise.all(
     Array.from({ length: CONCURRENCY }, async (_, w) => {
-      const profileDir = path.join(profile, `w${w}`);
-      await mkdir(profileDir, { recursive: true });
+      // A killed Chrome can leave its profile locked, so every retry gets a fresh one.
+      let attempt = 0;
+      const freshProfile = async () => {
+        const dir = path.join(profile, `w${w}-${attempt++}`);
+        await mkdir(dir, { recursive: true });
+        return dir;
+      };
+      let profileDir = await freshProfile();
       for (let route = queue.shift(); route; route = queue.shift()) {
         try {
-          // Headless Chrome occasionally exits non-zero under load; one retry clears it.
-          await renderRoute(route, profileDir).catch(() => renderRoute(route, profileDir));
+          await renderRoute(route, profileDir);
         } catch (err) {
+          profileDir = await freshProfile();
+          const tries = (attempts.get(route) ?? 1) + 1;
+          attempts.set(route, tries);
+          // Headless Chrome occasionally hangs under load; try again after the other routes.
+          if (tries <= 4) {
+            queue.push(route);
+            continue;
+          }
           console.error(`prerender-seo: ${route} failed — ${err.message?.split("\n")[0]}`);
           failed++;
         }

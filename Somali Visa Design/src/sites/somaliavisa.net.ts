@@ -39,7 +39,7 @@ const country = (d: VisaCountryInfo) => {
   ]);
   return {
     seoTitle: `Somalia Visa for ${d.country}: Apply Online in Minutes`,
-    seoDescription: `${d.demonym} citizens need a Somalia visa. Apply online from ${d.country}: upload your passport and photo, pay ${standardFee}, and get updates on WhatsApp.`,
+    seoDescription: `${d.demonym} citizens need a Somalia visa. Apply online from ${d.country}: upload your passport and photo, pay ${ajnabiFee}, and get updates on WhatsApp.`,
     h1: `Somalia Visa for ${d.country}`,
     intro,
     cta: `Get my Somalia visa — ${ajnabiFee}`,
@@ -95,7 +95,7 @@ const content: SiteContent = {
 
   home: {
     seoTitle: `Somalia Visa Online — Apply in Minutes | ${SITE.brand}`,
-    seoDescription: `Get your Somalia visa online. Upload your passport and photo from your phone, pay ${standardFee} (Express ${expressFee}) and get WhatsApp updates until it's approved.`,
+    seoDescription: `Get your Somalia visa online. Upload your passport and photo from your phone and get WhatsApp updates until it's approved. From ${standardFee} (Express ${expressFee}).`,
     serviceDescription:
       "Online Somalia visa service: upload a passport and photo, choose Standard or Express processing and receive the approved visa by email.",
     heroImageAlt: "Somalia visa approved online — ready to fly",
