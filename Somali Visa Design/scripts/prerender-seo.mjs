@@ -34,7 +34,6 @@ const ROUTES = [
   "/about",
   "/apply",
   "/apply/start",
-  "/express",
   "/payment",
   "/payment/return",
   "/status",

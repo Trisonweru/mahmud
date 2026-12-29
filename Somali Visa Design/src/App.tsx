@@ -11,7 +11,6 @@ import Apply from "./pages/Apply.tsx";
 import Status from "./pages/Status.tsx";
 import Documents from "./pages/Documents.tsx";
 import FAQs from "./pages/FAQs.tsx";
-import Express from "./pages/Express.tsx";
 import Payment from "./pages/Payment.tsx";
 import PaymentReturn from "./pages/PaymentReturn.tsx";
 import Terms from "./pages/Terms.tsx";
@@ -37,7 +36,7 @@ const App = () => (
             <Route path="/about" element={<About />} />
             <Route path="/apply" element={<Index />} />
             <Route path="/apply/start" element={<><NoIndex /><Apply /></>} />
-            <Route path="/express" element={<Express />} />
+            <Route path="/express" element={<Navigate to="/" replace />} />
             <Route path="/payment" element={<><NoIndex /><Payment /></>} />
             <Route path="/payment/return" element={<><NoIndex /><PaymentReturn /></>} />
             <Route path="/status" element={<Status />} />

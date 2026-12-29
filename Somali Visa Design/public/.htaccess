@@ -17,6 +17,8 @@ RewriteRule ^index\.html$ / [R=301,L]
 RewriteRule ^application/?$ /apply [R=301,L]
 RewriteRule ^apply\.html?$ / [R=301,L]
 RewriteRule ^application_status/?$ /status [R=301,L]
+# Retired "skip the form" page: it charged the Standard fee under an Express title
+RewriteRule ^express/?$ / [R=301,L]
 
 # Drop trailing slashes so each page has a single URL (/about/ -> /about)
 RewriteCond %{REQUEST_FILENAME} !-d

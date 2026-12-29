@@ -14,7 +14,6 @@ const PAGES = [
   ["/", "weekly", "1.0"],
   ["/about", "monthly", "0.7"],
   ["/faqs", "monthly", "0.9"],
-  ["/express", "monthly", "0.8"],
   ["/documents", "monthly", "0.8"],
   ["/status", "monthly", "0.6"],
   ["/visa", "monthly", "0.8"],
