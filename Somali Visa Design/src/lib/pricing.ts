@@ -44,8 +44,8 @@ export const PRICING_TIERS: Record<ProcessingSpeed, PricingTier> = {
 // distinct form/process, not a processing-speed choice.
 export const AJNABI_OPTION = {
   option: 3 as const,
-  fee: 148, // + £2 processing fee = £150 at checkout
-  currency: "gbp" as Currency,
+  fee: 150,
+  currency: "usd" as Currency,
   processingTime: "5–10 working days",
 };
 
@@ -55,7 +55,7 @@ export const formatFee = (fee: number, currency: Currency) =>
   `${CURRENCY_SYMBOL[currency]}${fee}`;
 
 // Flat card-payment processing fee added at checkout. Applies only to GBP-charged
-// tiers (Standard, Ajnabi) — the USD Express tier is charged at its stated $150 with
+// tiers (Standard) — the USD tiers (Express, Ajnabi) are charged at their stated $150 with
 // no processing fee added, per business decision.
 export const PAYMENT_PROCESSING_FEE = 2;
 
